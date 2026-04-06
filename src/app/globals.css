@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-green: #4ADE80;
+  --color-brand-green-glow: rgba(74, 222, 128, 0.2);
+  --color-bg-dark: #323232;
+  --color-card-dark: #3a3a3a;
+  --color-border-dark: #4a4a4a;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-serif: var(--font-serif), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+body {
+  font-family: var(--font-mono);
+}
+
+/* Base custom classes to match the design */
+.card-border {
+  border: 1px solid var(--color-border-dark);
+  border-radius: 8px;
+}

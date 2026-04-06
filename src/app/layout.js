@@ -1,0 +1,32 @@
+import { Space_Mono, Playfair_Display, Mrs_Saint_Delafield } from "next/font/google";
+import ScrollObserver from '@/components/ScrollObserver';
+import "./globals.css";
+
+const spaceMono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-mono" });
+const playfair = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-serif" });
+const scriptFont = Mrs_Saint_Delafield({ subsets: ["latin"], weight: ["400"], variable: "--font-script" });
+
+export const metadata = {
+  title: "Yousuf Imran | Founder, Mangosteen Studio",
+  description: "Founder, Mangosteen Studio. Life Long Learner. AE Evangelist. 20 years in enterprise sales — now building the tools I wish I had.",
+  icons: {
+    icon: '/favicon-yi.png',
+    apple: '/favicon-yi.png',
+  },
+  openGraph: {
+    title: "Yousuf Imran",
+    description: "Founder, Mangosteen Studio. Life Long Learner. AE Evangelist.",
+    images: ['/avatar_links_sketch.png'],
+  },
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" className="scroll-smooth">
+      <body className={`${spaceMono.variable} ${playfair.variable} ${scriptFont.variable} bg-[#323232] text-[#E0E0E0] antialiased selection:bg-[#00ff00] selection:text-black min-h-screen font-mono`}>
+        <ScrollObserver />
+        {children}
+      </body>
+    </html>
+  );
+}

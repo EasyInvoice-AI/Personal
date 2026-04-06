@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yousuf Imran - Photography</title>
+    <!-- Open Graph Meta Tags (Universal) -->
+    <meta property="og:title"
+        content="Yousuf Imran Photography – Drone, Nature, and Travel Moments Captured Worldwide" />
+    <meta property="og:description"
+        content="Explore the vibrant world of Yousuf Imran through drone, travel, and nature photography. Discover breathtaking landscapes, minimal compositions, and cinematic captures from around the globe." />
+    <meta property="og:image" content="https://yousufimran.com/assets/images/seo-preview.jpg" />
+    <meta property="og:url" content="https://yourdomain.com/" />
+    <meta property="og:type" content="website" />
+
+    <!-- Twitter Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title"
+        content="Yousuf Imran Photography – Drone, Nature, and Travel Moments Captured Worldwide" />
+    <meta name="twitter:description"
+        content="Explore the vibrant world of Yousuf Imran through drone, travel, and nature photography." />
+    <meta name="twitter:image" content="https://yourdomain.com/assets/images/seo-preview.jpg" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <!-- NEW Lightbox CSS (Fancybox) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            /* A very light gray */
+        }
+
+        .font-script {
+            font-family: 'Caveat', cursive;
+        }
+
+        .hero {
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Scroll Animation Classes */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, visibility;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body class="text-gray-800">
+
+    <!-- Header / Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm shadow-md">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex flex-col leading-none">
+                <span class="text-2xl font-script text-gray-800">Yousuf Imran</span>
+                <span class="font-script text-emerald-600 text-lg">Photography</span>
+            </a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#about" class="text-gray-600 hover:text-emerald-500 transition-colors">About</a>
+                <a href="#gallery" class="text-gray-600 hover:text-emerald-500 transition-colors">Gallery</a>
+                <a href="#contact" class="text-gray-600 hover:text-emerald-500 transition-colors">Contact</a>
+            </nav>
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-gray-800">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#about" class="block py-2 px-6 text-sm text-gray-700 hover:bg-emerald-50">About</a>
+            <a href="#gallery" class="block py-2 px-6 text-sm text-gray-700 hover:bg-emerald-50">Gallery</a>
+            <a href="#contact" class="block py-2 px-6 text-sm text-gray-700 hover:bg-emerald-50">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <!-- Hero Section -->
+    <section class="hero h-screen flex items-center justify-center text-white relative overflow-hidden">
+        <!-- Video Background -->
+        <div class="absolute inset-0 z-0">
+            <video autoplay loop muted playsinline class="w-full h-full object-cover">
+                <source src="assets/videos/Main.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <!-- Overlay -->
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-6 fade-in-section is-visible delay-300">
+            <h1 class="text-5xl md:text-7xl font-light mb-6 tracking-tight font-script">
+                Capturing the World <br /> <span class="italic text-emerald-400">From Above & Beyond</span>
+            </h1>
+            <p class="text-xl md:text-2xl font-light mb-10 text-gray-200 max-w-2xl mx-auto">
+                Drone cinematography, breathtaking landscapes, and immersive travel stories.
+            </p>
+            <a href="#gallery"
+                class="group relative inline-flex items-center justify-center px-8 py-3 text-lg font-medium tracking-wide text-white border-2 border-white rounded-full overflow-hidden transition-all duration-300 hover:bg-white hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500">
+                <span class="relative z-10">View Work</span>
+            </a>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-white/70 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section Container -->
+    <main id="about" class="container mx-auto px-6 py-12 md:py-20 scroll-mt-24 fade-in-section">
+        <div class="grid md:grid-cols-3 gap-12 items-center">
+            <!-- About Me Column -->
+            <div class="md:col-span-2">
+                <h2 class="text-4xl font-bold mb-6 text-gray-700">About Me</h2>
+                <div class="space-y-4 text-gray-600 text-lg">
+                    <p class="text-base">
+                        My two greatest passions are technology and art. Photography is the hobby that lets me blend
+                        them, offering a unique lens to see the world and capture its beauty. Here are some of my
+                        favorites.
+                    </p>
+
+                    <div class="pt-6">
+                        <h3 class="text-2xl font-bold mb-4 text-gray-700">What I'm working on</h3>
+                        <ul class="space-y-3 list-disc list-inside text-base">
+                            <li><strong>Enterprise Sales at Google:</strong> Guiding digital native customers on their
+                                AI and GTM journey through Google's innovation and distribution.</li>
+                            <li><strong>YouTube Channel:</strong> Launching "Confessions of an AE" to share insights
+                                and stories.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex items-center space-x-6">
+                    <p class="font-semibold text-gray-700">Connect with me:</p>
+                    <div class="flex space-x-4">
+                        <a href="https://x.com/SalesQNA" target="_blank"
+                            class="text-gray-500 hover:text-emerald-500 transition-transform duration-300 hover:scale-110">
+                            <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" />
+                            </svg>
+                        </a>
+                        <a href="https://www.youtube.com/@ConfessionsofanAE" target="_blank"
+                            class="text-gray-500 hover:text-emerald-500 transition-transform duration-300 hover:scale-110">
+                            <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill-rule="evenodd"
+                                    d="M19.812 5.418c.861.23 1.538.907 1.768 1.768C21.998 8.78 22 12 22 12s0 3.22-.42 4.814a2.506 2.506 0 0 1-1.768 1.768c-1.594.42-7.812.42-7.812.42s-6.218 0-7.812-.42a2.506 2.506 0 0 1-1.768-1.768C2 15.22 2 12 2 12s0-3.22.42-4.814a2.506 2.506 0 0 1 1.768-1.768C5.782 5 12 5 12 5s6.218 0 7.812.418ZM15.194 12 10 15.194V8.806L15.194 12Z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/yousufimran" target="_blank"
+                            class="text-gray-500 hover:text-emerald-500 transition-transform duration-300 hover:scale-110">
+                            <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill-rule="evenodd"
+                                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            <!-- Image Column -->
+            <div class="flex justify-center items-center">
+                <img src="assets/images/profile.jpeg" alt="Yousuf Imran headshot"
+                    class="rounded-lg shadow-2xl w-full max-w-sm object-cover aspect-[3/4]">
+            </div>
+        </div>
+    </main>
+
+    <!-- Gallery Section - Full Bleed -->
+    <!-- Gallery Section - Masonry Grid -->
+    <section id="gallery" class="py-16 md:py-24 scroll-mt-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12 fade-in-section">
+                <h2 class="text-4xl font-bold mb-4 text-gray-700">Selected Works</h2>
+                <div class="w-20 h-1 bg-emerald-500 mx-auto rounded-full mb-8"></div>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap justify-center gap-4" id="gallery-filters">
+                    <button
+                        class="filter-btn active px-6 py-2 rounded-full border border-gray-300 text-gray-600 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all duration-300"
+                        data-filter="all">All</button>
+                    <button
+                        class="filter-btn px-6 py-2 rounded-full border border-gray-300 text-gray-600 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all duration-300"
+                        data-filter="drone">Drone</button>
+                    <button
+                        class="filter-btn px-6 py-2 rounded-full border border-gray-300 text-gray-600 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all duration-300"
+                        data-filter="landscape">Landscapes</button>
+                    <button
+                        class="filter-btn px-6 py-2 rounded-full border border-gray-300 text-gray-600 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 transition-all duration-300"
+                        data-filter="travel">Travel</button>
+                </div>
+            </div>
+
+            <!-- Masonry Gallery -->
+            <div class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6" id="masonry-grid">
+
+                <!-- Drone Images -->
+                <div class="break-inside-avoid shadow-lg rounded-xl overflow-hidden group relative fade-in-section"
+                    data-category="drone">
+                    <a href="assets/images/d1.jpeg" data-fancybox="gallery" data-caption="Drone Shot 1">
+                        <img src="assets/images/d1.jpeg" alt="Drone Photography"
+                            class="w-full h-auto transform transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300">
+                        </div>
+                    </a>
+                </div>
+                <div class="break-inside-avoid shadow-lg rounded-xl overflow-hidden group relative fade-in-section"
+                    data-category="drone">
+                    <a href="assets/images/d2.jpeg" data-fancybox="gallery" data-caption="Drone Shot 2">
+                        <img src="assets/images/d2.jpeg" alt="Drone Photography"
+                            class="w-full h-auto transform transition-transform duration-500 group-hover:scale-110">
+                    </a>
+                </div>
+                <div class="break-inside-avoid shadow-lg rounded-xl overflow-hidden group relative fade-in-section"
+                    data-category="drone">
+                    <a href="assets/images/d4.jpg" data-fancybox="gallery" data-caption="Drone Shot 3">
+                        <img src="assets/images/d4.jpg" alt="Drone Photography"
+                            class="w-full h-auto transform transition-transform duration-500 group-hover:scale-110">
+                    </a>
+                </div>
+                <div class="break-inside-avoid shadow-lg rounded-xl overflow-hidden group relative fade-in-section"
+                    data-category="drone">
+                    <a href="assets/images/d3.jpg" data-fancybox="gallery" data-caption="Drone Shot 4">
+                        <img src="assets/images/d3.jpg" alt="Drone Photography"
+                            class="w-full h-auto transform transition-transform duration-500 group-hover:scale-110">
+                    </a>
+                </div>
+
+                <!-- Landscapes Images -->
+                <div class="break-inside-avoid shadow-lg rounded-xl overflow-hidden group relative fade-in-section"
+                    data-category="landscape">
+                    <a href="assets/images/l1.jpg" data-fancybox="gallery" data-caption="Beautiful Landscape">
+                        <img src="assets/images/l1.jpg" alt="Landscape Photography"
+                            class="w-full h-auto transform transition-transform duration-500 group-hover:scale-110">
+                    </a>
+                </div>
+                <div class="break-inside-avoid shadow-lg rounded-xl overflow-hidden group relative fade-in-section"
+                    data-category="landscape">
+                    <a href="assets/images/l2.jpg" data-fancybox="gallery" data-caption="Serene View">
+                        <img src="assets/images/l2.jpg" alt="Landscape Photography"
+                            class="w-full h-auto transform transition-transform duration-500 group-hover:scale-110">
+                    </a>
+                </div>
+                <div class="break-inside-avoid shadow-lg rounded-xl overflow-hidden group relative fade-in-section"
+                    data-category="landscape">
+                    <a href="assets/images/l3.jpg" data-fancybox="gallery" data-caption="Majestic Mountains">
+                        <img src="assets/images/l3.jpg" alt="Landscape Photography"
+                            class="w-full h-auto transform transition-transform duration-500 group-hover:scale-110">
+                    </a>
+                </div>
+                <div class="break-inside-avoid shadow-lg rounded-xl overflow-hidden group relative fade-in-section"
+                    data-category="landscape">
+                    <a href="assets/images/L4.jpg" data-fancybox="gallery" data-caption="Nature's Beauty">
+                        <img src="assets/images/L4.jpg" alt="Landscape Photography"
+                            class="w-full h-auto transform transition-transform duration-500 group-hover:scale-110">
+                    </a>
+                </div>
+
+                <!-- Travel Images -->
+                <div class="break-inside-avoid shadow-lg rounded-xl overflow-hidden group relative fade-in-section"
+                    data-category="travel">
+                    <a href="assets/images/t1.jpeg" data-fancybox="gallery" data-caption="Travel Memories">
+                        <img src="assets/images/t1.jpeg" alt="Travel Photography"
+                            class="w-full h-auto transform transition-transform duration-500 group-hover:scale-110">
+                    </a>
+                </div>
+                <div class="break-inside-avoid shadow-lg rounded-xl overflow-hidden group relative fade-in-section"
+                    data-category="travel">
+                    <a href="assets/images/t2.jpeg" data-fancybox="gallery" data-caption="Urban Exploration">
+                        <img src="assets/images/t2.jpeg" alt="Travel Photography"
+                            class="w-full h-auto transform transition-transform duration-500 group-hover:scale-110">
+                    </a>
+                </div>
+                <div class="break-inside-avoid shadow-lg rounded-xl overflow-hidden group relative fade-in-section"
+                    data-category="travel">
+                    <a href="assets/images/t3.jpeg" data-fancybox="gallery" data-caption="Cultural Heritage">
+                        <img src="assets/images/t3.jpeg" alt="Travel Photography"
+                            class="w-full h-auto transform transition-transform duration-500 group-hover:scale-110">
+                    </a>
+                </div>
+                <div class="break-inside-avoid shadow-lg rounded-xl overflow-hidden group relative fade-in-section"
+                    data-category="travel">
+                    <a href="assets/images/t4.jpeg" data-fancybox="gallery" data-caption="Wanderlust">
+                        <img src="assets/images/t4.jpeg" alt="Travel Photography"
+                            class="w-full h-auto transform transition-transform duration-500 group-hover:scale-110">
+                    </a>
+                </div>
+                <div class="break-inside-avoid shadow-lg rounded-xl overflow-hidden group relative fade-in-section"
+                    data-category="travel">
+                    <a href="assets/images/t5.jpeg" data-fancybox="gallery" data-caption="Hidden Gems">
+                        <img src="assets/images/t5.jpeg" alt="Travel Photography"
+                            class="w-full h-auto transform transition-transform duration-500 group-hover:scale-110">
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="bg-gray-100 py-16 md:py-24 scroll-mt-24">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-4 text-gray-700">Get In Touch</h2>
+            <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">Have a project in mind or just want to say hello?
+                I'd love to hear from you.</p>
+            <a href="mailto:yousuf@mangosteen.studio"
+                class="bg-emerald-500 text-white font-bold py-3 px-8 rounded-lg text-lg hover:bg-emerald-600 transition-all duration-300 transform hover:scale-105">
+                Send an Email
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="https://x.com/SalesQNA" target="_blank"
+                    class="text-gray-400 hover:text-white transition-colors">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" />
+                    </svg>
+                </a>
+                <a href="https://www.youtube.com/@ConfessionsofanAE" target="_blank"
+                    class="text-gray-400 hover:text-white transition-colors">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill-rule="evenodd"
+                            d="M19.812 5.418c.861.23 1.538.907 1.768 1.768C21.998 8.78 22 12 22 12s0 3.22-.42 4.814a2.506 2.506 0 0 1-1.768 1.768c-1.594.42-7.812.42-7.812.42s-6.218 0-7.812-.42a2.506 2.506 0 0 1-1.768-1.768C2 15.22 2 12 2 12s0-3.22.42-4.814a2.506 2.506 0 0 1 1.768-1.768C5.782 5 12 5 12 5s6.218 0 7.812.418ZM15.194 12 10 15.194V8.806L15.194 12Z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/yousufimran" target="_blank"
+                    class="text-gray-400 hover:text-white transition-colors">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill-rule="evenodd"
+                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </a>
+            </div>
+            <p class="text-gray-400 text-sm">&copy; 2025 Mangosteen Studio, LLC. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- NEW Lightbox JS (Fancybox) -->
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Initialize Fancybox
+        Fancybox.bind("[data-fancybox]", {
+            // Your custom options go here
+        });
+
+        // --- Filter Logic ---
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('#masonry-grid > div');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-emerald-500', 'text-white', 'border-emerald-500');
+                    b.classList.add('text-gray-600', 'border-gray-300');
+                });
+                // Add active class to clicked
+                btn.classList.add('active', 'bg-emerald-500', 'text-white', 'border-emerald-500');
+                btn.classList.remove('text-gray-600', 'border-gray-300');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                galleryItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.classList.remove('hidden');
+                        item.classList.add('block');
+                        // Re-trigger animation
+                        item.classList.remove('is-visible');
+                        setTimeout(() => item.classList.add('is-visible'), 50);
+                    } else {
+                        item.classList.add('hidden');
+                        item.classList.remove('block');
+                    }
+                });
+            });
+        });
+
+        // Set initial state for "All" button
+        document.querySelector('[data-filter="all"]').classList.add('bg-emerald-500', 'text-white', 'border-emerald-500');
+        document.querySelector('[data-filter="all"]').classList.remove('text-gray-600', 'border-gray-300');
+
+
+        // --- Scroll Animation Logic ---
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    // Stop observing once visible if you want it to run only once
+                    // observer.unobserve(entry.target); 
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+
+</html>
