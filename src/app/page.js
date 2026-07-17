@@ -19,6 +19,7 @@ export default function Home() {
           <h1 className="font-[family-name:var(--font-script)] text-6xl md:text-[90px] lowercase tracking-tight -mb-4 text-white bg-transparent p-0 relative z-10 leading-[0.85]" style={{ textShadow: '0 2px 20px rgba(0,0,0,0.8), 0 0 40px rgba(0,0,0,0.5)' }}>Yousuf Imran</h1>
           <nav className="flex gap-6 mt-12 md:mt-0 items-center">
             <Link href="#about" className="hover:text-[var(--color-brand-green)] transition-colors">About</Link>
+            <Link href="#tools" className="hover:text-[var(--color-brand-green)] transition-colors">Tools</Link>
             <Link href="#writing" className="hover:text-[var(--color-brand-green)] transition-colors">Writing</Link>
             <Link href="#studio" className="hover:text-[var(--color-brand-green)] transition-colors">Mangosteen Studio</Link>
             <Link href="#advisory" className="hover:text-[var(--color-brand-green)] transition-colors flex items-center gap-1">
@@ -116,6 +117,76 @@ export default function Home() {
              <p className="max-w-3xl text-lg leading-relaxed text-[#C8C8C8]">
                We build at the intersection of go-to-market intelligence, prosumer productivity, and consumer mobile. The philosophy is simple: build what you know, ship it free, grow it into something real. Distribution first. Always.
              </p>
+           </div>
+        </section>
+
+        {/* FREE TOOLS */}
+        <section className="mb-32" id="tools">
+           <div className="flex items-center gap-4 mb-8">
+             <h3 className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#A3A3A3]">Free Tools</h3>
+             <div className="h-[1px] flex-1 bg-[#4a4a4a]/30"></div>
+           </div>
+           <div className="mb-8 max-w-3xl">
+             <p className="text-xl md:text-2xl text-[#E0E0E0] leading-relaxed mb-4">
+               Free tools for account executives.
+             </p>
+             <p className="text-[#B8B8B8] leading-relaxed">
+               A few of the products we put into the world early, before the rest of the platform catches up.
+             </p>
+           </div>
+           <div className="grid gap-6 md:grid-cols-3">
+             {[
+               {
+                 name: 'Territory News',
+                 url: 'https://territory.news',
+                 domain: 'territory.news',
+                 label: 'Signals',
+                 description: 'A stronger alternative to Google Alerts for AEs. Better signals, smarter timing, cleaner account monitoring.'
+               },
+               {
+                 name: 'Crush Quota',
+                 url: 'https://crushquota.ai',
+                 domain: 'crushquota.ai',
+                 label: 'Prospecting',
+                 description: 'A free AE workflow for finding angles, sharpening outreach, and getting to a stronger first message faster.'
+               },
+               {
+                 name: 'Greenfield',
+                 url: 'https://greenfield.tools',
+                 domain: 'greenfield.tools',
+                 label: 'New Logo',
+                 description: 'A systematic way to break open greenfield accounts and build a point of view before you ask for the meeting.'
+               }
+             ].map((tool) => (
+               <a
+                 key={tool.name}
+                 href={tool.url}
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 className="group card-border bg-[#161616]/85 p-6 md:p-7 backdrop-blur-md transition-all hover:border-[#6a6a6a] hover:bg-[#202020]/90 hover:-translate-y-1"
+               >
+                 <div className="flex items-center justify-between gap-4 mb-6">
+                   <span className="text-[10px] uppercase tracking-[0.25em] text-[var(--color-brand-green)]">
+                     {tool.label}
+                   </span>
+                   <span className="text-[11px] uppercase tracking-widest text-[#7A7A7A] group-hover:text-[#A3A3A3] transition-colors">
+                     live
+                   </span>
+                 </div>
+                 <h4 className="text-[#F0F0F0] text-xl font-medium mb-3 group-hover:text-white transition-colors">
+                   {tool.name}
+                 </h4>
+                 <p className="text-[#B8B8B8] leading-relaxed mb-6">
+                   {tool.description}
+                 </p>
+                 <div className="flex items-center justify-between text-[11px] uppercase tracking-widest text-[#8A8A8A]">
+                   <span>{tool.domain}</span>
+                   <span className="flex items-center gap-2 group-hover:text-[var(--color-brand-green)] transition-colors">
+                     visit <ArrowUpRight size={12} strokeWidth={1.25} />
+                   </span>
+                 </div>
+               </a>
+             ))}
            </div>
         </section>
 
