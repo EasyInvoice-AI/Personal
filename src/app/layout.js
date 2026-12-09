@@ -6,7 +6,11 @@ const spaceMono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], varia
 const playfair = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-serif" });
 const scriptFont = Mrs_Saint_Delafield({ subsets: ["latin"], weight: ["400"], variable: "--font-script" });
 
+const SITE_URL = "https://yousufimran.com";
+const SHARE_IMAGE = `${SITE_URL}/avatar_links_sketch.png`;
+
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Yousuf Imran | Founder, Mangosteen Studio",
   description: "Founder, Mangosteen Studio. Life Long Learner. AE Evangelist. 20 years in enterprise sales — now building the tools I wish I had.",
   icons: {
@@ -16,7 +20,14 @@ export const metadata = {
   openGraph: {
     title: "Yousuf Imran",
     description: "Founder, Mangosteen Studio. Life Long Learner. AE Evangelist.",
-    images: ['/avatar_links_sketch.png'],
+    images: [SHARE_IMAGE],
+  },
+  twitter: {
+    // The share image is a 767x1024 portrait, so the small card crops it less.
+    card: "summary",
+    title: "Yousuf Imran",
+    description: "Founder, Mangosteen Studio. Life Long Learner. AE Evangelist.",
+    images: [SHARE_IMAGE],
   },
 };
 

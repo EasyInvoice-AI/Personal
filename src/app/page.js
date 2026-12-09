@@ -265,7 +265,7 @@ export default function Home() {
                 { name: "LinkedIn", handle: "/in/yousufimran", url: "https://linkedin.com/in/yousufimran", icon: <Linkedin size={22} />, color: "#0077b5" },
                 { name: "X", handle: "@mangosteenceo", url: "https://x.com/mangosteenceo", icon: <Twitter size={22} />, color: "#E0E0E0" },
                 { name: "TikTok", handle: "@yousuf_imran", url: "https://tiktok.com/@yousuf_imran", icon: <Music2 size={22} />, color: "#ff0050" },
-                { name: "YouTube", handle: "@ConfessionsOfAnAE", url: "https://youtube.com/@ConfessionsOfAnAE", icon: <Youtube size={22} />, color: "#ff0000" }
+                { name: "YouTube", handle: "@yousufimran", url: "https://www.youtube.com/@yousufimran", icon: <Youtube size={22} />, color: "#ff0000" }
               ].map((social) => (
                 <a key={social.name} href={social.url} target="_blank" rel="noopener noreferrer" className="border border-[#555555] p-8 rounded-xl bg-[#141414]/80 backdrop-blur-md hover:bg-[#252525]/90 hover:scale-[1.03] hover:border-[#707070] transition-all group">
                   <div className="mb-5" style={{ color: social.color }}>{social.icon}</div>
