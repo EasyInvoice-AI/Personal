@@ -12,6 +12,8 @@ const lead = 'text-[17px] text-muted mt-2.5';
 const kicker = 'text-[13px] font-semibold text-accent';
 // 1264 = the mockup's 1200px content width plus 32px padding each side.
 const section = 'max-w-[1264px] mx-auto px-4 md:px-8';
+// YouTube opens in a new tab.
+const newTab = (href) => (href === links.youtube ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
 const tools = [
   { name: 'DeadAccount', href: toolUrls.deadAccount, tag: '2026 · Flagship', blurb: 'Agentic account prioritization. Know which accounts are alive before you spend a week on them.',
@@ -186,7 +188,7 @@ export default function Home() {
             <p className={lead}>Sales judgment for AEs and honest notes from the founder seat. Free, everywhere.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-9">
               {channels.map((c) => (
-                <a key={c.name} id={c.id} href={c.href} className={`${cardLink} bg-panel rounded-[18px] p-6 flex flex-col gap-2 scroll-mt-6`}>
+                <a key={c.name} id={c.id} href={c.href} {...newTab(c.href)} className={`${cardLink} bg-panel rounded-[18px] p-6 flex flex-col gap-2 scroll-mt-6`}>
                   <span className={kicker}>{c.tag}</span>
                   <h3 className="font-display text-[22px] font-semibold text-ink">{c.name}</h3>
                   <p className="text-[14px] text-muted">{c.blurb}</p>
@@ -197,7 +199,7 @@ export default function Home() {
 
             <h3 className="font-display text-[26px] font-semibold text-ink mt-14">Latest</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-5">
-              <a href={links.youtube} className={`${cardLink} bg-panel rounded-[18px] overflow-hidden flex flex-col`}>
+              <a href={links.youtube} {...newTab(links.youtube)} className={`${cardLink} bg-panel rounded-[18px] overflow-hidden flex flex-col`}>
                 <div className="h-[168px] bg-ink relative flex items-center justify-center">
                   <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="var(--color-accent)" /><path d="M26 21l18 11-18 11z" fill="var(--color-panel)" /></svg>
                   <span className="absolute right-3 bottom-2.5 bg-white/15 text-white text-[12px] px-2 py-0.5 rounded-md">2:10:08</span>
@@ -302,7 +304,7 @@ export default function Home() {
               <div key={col.head} className="flex flex-col gap-2">
                 <b className="text-ink">{col.head}</b>
                 {col.items.map(([label, href]) => (
-                  <a key={label} href={href} className="text-muted no-underline hover:text-ink">{label}</a>
+                  <a key={label} href={href} {...newTab(href)} className="text-muted no-underline hover:text-ink">{label}</a>
                 ))}
               </div>
             ))}
