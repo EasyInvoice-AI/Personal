@@ -1,10 +1,12 @@
-import { Space_Mono, Playfair_Display, Mrs_Saint_Delafield } from "next/font/google";
+import { Space_Mono, Playfair_Display, Mrs_Saint_Delafield, Poppins, Montserrat } from "next/font/google";
 import ScrollObserver from '@/components/ScrollObserver';
 import "./globals.css";
 
 const spaceMono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-mono" });
 const playfair = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-serif" });
 const scriptFont = Mrs_Saint_Delafield({ subsets: ["latin"], weight: ["400"], variable: "--font-script" });
+const poppins = Poppins({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-poppins" });
+const montserrat = Montserrat({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-montserrat" });
 
 const SITE_URL = "https://yousufimran.com";
 const SHARE_IMAGE = `${SITE_URL}/avatar_links_sketch.png`;
@@ -33,7 +35,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className={`scroll-smooth ${poppins.variable} ${montserrat.variable}`}>
       <body className={`${spaceMono.variable} ${playfair.variable} ${scriptFont.variable} bg-[#323232] text-[#E0E0E0] antialiased selection:bg-[#00ff00] selection:text-black min-h-screen font-mono`}>
         <ScrollObserver />
         {children}

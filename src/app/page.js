@@ -1,294 +1,319 @@
-'use client';
-
+import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Linkedin, Twitter, Music2, Youtube } from 'lucide-react';
-import VideoSequencer from '@/components/VideoSequencer';
-import AdvisoryForm from '@/components/AdvisoryForm';
+import { nowCard, proofStats, linkedinFollowers, authorshipLine, xUrl, toolUrls, links } from '@/content/home';
+
+// Every link is underlined. Card links underline their title, not the whole card.
+const btn = 'inline-block rounded-full px-6 py-3.5 font-semibold underline underline-offset-4';
+const btnPrimary = `${btn} bg-ink text-white hover:bg-body`;
+const btnOutline = `${btn} border-[1.5px] border-ink text-ink hover:bg-soft`;
+const cardLink = 'no-underline text-inherit';
+const title = 'underline underline-offset-4 decoration-1';
+const h2 = 'font-display font-semibold text-[34px] md:text-[44px] leading-[1.05] text-ink';
+const lead = 'text-[17px] text-muted mt-2.5';
+const kicker = 'text-[13px] font-semibold text-accent';
+// 1264 = the mockup's 1200px content width plus 32px padding each side.
+const section = 'max-w-[1264px] mx-auto px-4 md:px-8';
+
+const tools = [
+  { name: 'DeadAccount', href: toolUrls.deadAccount, tag: '2026 · Flagship', blurb: 'Agentic account prioritization. Know which accounts are alive before you spend a week on them.',
+    icon: <><circle cx="22" cy="22" r="9" fill="none" /><path d="M16 16l12 12" /></> },
+  { name: 'Territory News', href: toolUrls.territoryNews, tag: '2026 · Free', blurb: 'The free alternative to Google Alerts. One Monday briefing on what happened, why it matters and the door it opens.',
+    icon: <><rect x="12" y="13" width="20" height="18" rx="3" fill="none" /><path d="M16 19h12M16 24h8" /></> },
+  { name: 'Greenfield', href: toolUrls.greenfield, tag: '2026 · Free', blurb: 'AI workflows for new logos, account expansion, executive briefings and a sharper point of view.',
+    icon: <path d="M13 30l6-8 5 5 7-11" fill="none" strokeLinecap="round" strokeLinejoin="round" /> },
+  { name: 'CrushQuota', href: toolUrls.crushQuota, tag: '2026 · Free', blurb: 'Practical AI prompts for every stage of the sales cycle, written by someone who carried the bag.',
+    icon: <><path d="M15 15h14v14H15z" fill="none" /><path d="M19 22h6M22 19v6" /></> },
+];
+
+const channels = [
+  { id: 'writing', href: '#writing', tag: 'Essays and notes', name: 'Writing', blurb: 'What 20 years of quota taught me, one post at a time.', cta: 'Read →' },
+  { href: links.youtube, tag: 'Long-form video', name: 'YouTube', blurb: 'Founder life, Bangladesh, AI and GTM, plus every launch.', cta: 'Watch →' },
+  { href: '#watch', tag: 'Guest appearances', name: 'Podcasts', blurb: 'Long conversations on AI, selling and building from Dhaka.', cta: 'Listen →' },
+  { href: links.linkedin, tag: linkedinFollowers, name: 'LinkedIn', blurb: 'Daily takes on AE life. Written by me, not an AI.', cta: 'Follow →' },
+];
+
+const topics = [
+  'Life as an AE, and why picking accounts beats closing harder',
+  'Leaving big tech comp to build from scratch',
+  'AI, startups and talent in Bangladesh',
+  'GTM in the age of agents',
+];
+
+const footerCols = [
+  { head: 'Read', items: [['Writing', '#writing'], ['Podcasts', '#watch'], ['Press', '#press'], ['Newsletter', '#subscribe']] },
+  { head: 'Build', items: [['DeadAccount', toolUrls.deadAccount], ['Territory News', toolUrls.territoryNews], ['Mangosteen Studio', links.studio]] },
+  { head: 'Follow', items: [['LinkedIn', links.linkedin], ['YouTube', links.youtube], ['X', xUrl], ['TikTok', links.tiktok]] },
+];
+
+function Signature({ as: Tag = 'span', className = '' }) {
+  return <Tag className={`font-[family-name:var(--font-script)] lowercase text-ink leading-none ${className}`}>yousuf imran</Tag>;
+}
+
+function Badge({ name, status, live, className }) {
+  return (
+    <div className={`absolute bg-panel border border-line rounded-xl px-3.5 py-2.5 text-[13px] shadow-[0_8px_20px_-10px_color-mix(in_srgb,var(--color-ink)_35%,transparent)] ${className}`}>
+      <b className="text-ink">{name}</b><br />
+      <span className={live ? 'text-accent font-semibold' : 'text-muted'}>{status}</span>
+    </div>
+  );
+}
 
 export default function Home() {
-
   return (
-    <div className="relative min-h-screen overflow-x-hidden">
-      {/* SEQUENTIAL VIDEO BACKGROUND */}
-      <VideoSequencer />
+    <div className="home bg-page text-body font-sans text-base leading-[1.55]">
+      {/* NAV */}
+      <div className="border-b border-line">
+        <nav aria-label="Main" className={`${section} py-[18px] flex flex-wrap items-center justify-between gap-4`}>
+          <a href="#top" className="no-underline" aria-label="Yousuf Imran, home"><Signature className="text-[40px]" /></a>
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-3 text-[15px]">
+            {[['Writing', '#writing'], ['Watch and listen', '#watch'], ['Tools', '#tools'], ['About', '#about'], ['Press', '#press'], ['Speaking', '#speaking']].map(([label, href]) => (
+              <a key={href} href={href} className="text-body underline underline-offset-4 decoration-1 hover:text-ink">{label}</a>
+            ))}
+            <a href="#subscribe" className="bg-ink text-white rounded-full px-5 py-[11px] font-semibold underline underline-offset-4 hover:bg-body">Subscribe</a>
+          </div>
+        </nav>
+      </div>
 
-      <div className="max-w-4xl mx-auto px-6 py-12 md:py-20 font-mono text-[15px] md:text-[16px] leading-relaxed text-[#A3A3A3]">
-        
-        {/* HEADER */}
-        <header className="flex flex-col md:flex-row justify-between items-start md:items-center mb-32 uppercase tracking-widest text-xs text-[#E0E0E0]">
-          <h1 className="font-[family-name:var(--font-script)] text-6xl md:text-[90px] lowercase tracking-tight -mb-4 text-white bg-transparent p-0 relative z-10 leading-[0.85]" style={{ textShadow: '0 2px 20px rgba(0,0,0,0.8), 0 0 40px rgba(0,0,0,0.5)' }}>Yousuf Imran</h1>
-          <nav className="flex gap-6 mt-12 md:mt-0 items-center">
-            <Link href="#about" className="hover:text-[var(--color-brand-green)] transition-colors">About</Link>
-            <Link href="#tools" className="hover:text-[var(--color-brand-green)] transition-colors">Tools</Link>
-            <Link href="#writing" className="hover:text-[var(--color-brand-green)] transition-colors">Writing</Link>
-            <Link href="#studio" className="hover:text-[var(--color-brand-green)] transition-colors">Mangosteen Studio</Link>
-            <Link href="#advisory" className="hover:text-[var(--color-brand-green)] transition-colors flex items-center gap-1">
-              Advising <ArrowUpRight size={12} strokeWidth={1.5} />
-            </Link>
-          </nav>
-        </header>
-
+      <main>
         {/* HERO */}
-        <section className="mb-32">
-          <div className="flex flex-col-reverse md:flex-row justify-between items-start md:items-center gap-12 mb-16">
-            <div className="flex-1">
-              <div className="flex items-center gap-2 text-xs mb-12 text-[#E0E0E0] uppercase tracking-widest">
-                <div className="w-2 h-2 rounded-full bg-[var(--color-brand-green)] shadow-[0_0_8px_var(--color-brand-green-glow)]"></div>
-                Building in public <span className="opacity-50 mx-1">•</span> Open to advising
-              </div>
-              
-              <h2 className="text-5xl md:text-7xl lg:text-[96px] text-white leading-[0.95] font-serif tracking-tight mb-12" style={{ textShadow: '0 2px 24px rgba(0,0,0,0.9)' }}>
-                I build what I know.
-              </h2>
-              
-              <p className="text-xl md:text-2xl text-[#A3A3A3] italic leading-relaxed max-w-xl mb-12">
-                20 years selling technology. Now building the tools I wish I had.
-              </p>
+        <section id="top" className={`${section} pt-12 md:pt-[72px] pb-20 flex flex-wrap gap-14 items-center`}>
+          <div className="flex-[1_1_460px] min-w-0">
+            <p className="text-[15px] font-semibold text-accent mb-[18px]">Seller. Founder. AE evangelist.</p>
+            <h1 className="font-display font-bold text-[48px] md:text-[68px] leading-[1.04] tracking-[-0.03em] text-ink">I build what I know.</h1>
+            <p className="text-[19px] text-muted mt-6 max-w-[520px]">20 years carrying a quota at Salesforce and Google Cloud. Now building the tools I wished I had, and writing down what I learn from the founder seat.</p>
+            <div className="flex flex-wrap gap-3 mt-8">
+              <a href="#writing" className={btnPrimary}>Read the latest</a>
+              <a href="#watch" className={btnOutline}>Watch the podcast</a>
+            </div>
+            <p className="text-sm text-muted mt-7">As featured in <a href="#press" className="text-ink font-semibold underline underline-offset-4">Business Insider</a></p>
+          </div>
 
-              {/* PROFESSIONAL ROLES MOVED TO LEFT */}
-              <div className="flex flex-col gap-6 text-[11px] md:text-[12px] uppercase tracking-[0.25em] text-[#E0E0E0] mb-12">
-                 <div className="flex items-center gap-3 bg-yellow-400/10 w-fit px-3 py-1 rounded-sm border-l border-yellow-400/40">
-                   <div className="w-1.5 h-1.5 bg-[var(--color-brand-green)] rounded-full"></div>
-                   Founder of Mangosteen Studio
-                 </div>
-                 <div className="flex items-center gap-3 bg-yellow-400/10 w-fit px-3 py-1 rounded-sm border-l border-yellow-400/40">
-                   <div className="w-1.5 h-1.5 bg-[#606060] rounded-full"></div>
-                   A.E. Evangelist
-                 </div>
+          <div className="flex-[1_1_460px] min-w-0 relative h-[480px] md:h-[560px]">
+            {/* Map of a territory: filled dots are live accounts, crossed dots are dead ones */}
+            <svg viewBox="0 0 560 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="absolute inset-0 w-full h-full rounded-[28px] bg-soft">
+              <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="var(--color-line)" /></pattern></defs>
+              <rect width="560" height="560" fill="url(#grid)" />
+              <g fill="none" stroke="var(--color-muted)" strokeOpacity=".4" strokeWidth="2" strokeDasharray="6 8">
+                <path d="M30 420 C120 380 150 300 240 290 S380 210 520 120" />
+                <path d="M60 120 C140 160 180 120 260 160 S420 300 520 330" />
+              </g>
+              <g fill="var(--color-accent)"><circle cx="60" cy="120" r="9" /><circle cx="520" cy="120" r="9" /><circle cx="520" cy="330" r="9" /><circle cx="30" cy="420" r="9" /><circle cx="470" cy="470" r="9" /></g>
+              <g fill="var(--color-panel)" stroke="var(--color-muted)" strokeWidth="2"><circle cx="110" cy="250" r="9" /><circle cx="430" cy="60" r="9" /><circle cx="90" cy="510" r="9" /></g>
+              <g stroke="var(--color-muted)" strokeWidth="2"><path d="M104 244l12 12M116 244l-12 12" /><path d="M424 54l12 12M436 54l-12 12" /><path d="M84 504l12 12M96 504l-12 12" /></g>
+            </svg>
+            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-2 w-[min(344px,78%)] aspect-[344/430] rounded-[22px] bg-ink shadow-[14px_14px_0_var(--color-accent)] overflow-hidden">
+              <Image src="/assets/redesign/yousuf-podcast.webp" alt="Yousuf Imran speaking on a podcast" fill priority sizes="344px" className="object-cover" />
+            </div>
+            <Badge name="Northwind" status="Alive · worth a call" live className="left-[6%] top-[9%]" />
+            <Badge name="Globex" status="Acquired · skip it" className="right-[5%] bottom-[10%]" />
+          </div>
+        </section>
+
+        {/* NOW */}
+        <section className={section} aria-labelledby="now-title">
+          <div className="bg-ink text-white rounded-[28px] p-8 md:p-12 flex flex-wrap gap-10 items-center justify-between">
+            <div className="flex-[1_1_480px] min-w-0">
+              <p className="text-sm font-semibold text-on-ink-accent mb-3">Now</p>
+              <h2 id="now-title" className="font-display font-semibold text-[34px] md:text-[46px] leading-[1.05]">{nowCard.title}</h2>
+              <p className="text-lg text-on-ink mt-3.5 max-w-[560px]">Every territory I ever worked had dead accounts hiding in it. DeadAccount researches your whole book and sends a ranked game plan every Monday, with the reason behind each move.</p>
+            </div>
+            <div className="flex flex-col gap-3 items-start">
+              <a href={nowCard.ctaHref} className="bg-panel text-ink rounded-full px-[26px] py-[15px] font-semibold underline underline-offset-4 hover:bg-soft">{nowCard.ctaLabel}</a>
+              <span className="text-sm text-on-ink-accent">{nowCard.note}</span>
+            </div>
+          </div>
+        </section>
+
+        {/* PRESS */}
+        <section id="press" className={`${section} pt-24`}>
+          <h2 className={h2}>Press feature</h2>
+          <p className={lead}>Coverage of the jump from big tech to building.</p>
+          <a href={links.businessInsider} className={`${cardLink} mt-9 bg-panel border border-line rounded-[28px] overflow-hidden flex flex-wrap`}>
+            <div className="flex-[1_1_360px] min-w-0 min-h-[460px] bg-accent flex items-center justify-center px-6 py-10">
+              <div className="w-[300px] max-w-full bg-paper text-newsprint px-4 pt-4 pb-5 -rotate-3 shadow-[18px_18px_0_var(--color-ink),0_24px_40px_-18px_color-mix(in_srgb,var(--color-newsprint)_50%,transparent)]" aria-hidden="true">
+                <div className="flex justify-between text-[9px] font-semibold tracking-[0.04em] border-b border-newsprint pb-1">
+                  <span>Vol. 2026</span><span>As seen in Business Insider</span><span>Founder edition</span>
+                </div>
+                <p className="font-display font-bold text-[34px] leading-none tracking-[-0.03em] text-center pt-2 pb-1.5 border-b-[3px] border-double border-newsprint">The Feature</p>
+                <p className="font-display font-bold text-[19px] leading-[1.12] tracking-[-0.02em] mt-2.5">He walked away from a near-$1M year at Google to build for AEs</p>
+                <div className="relative h-[170px] mt-2.5 bg-paper-shade overflow-hidden border border-newsprint">
+                  <Image src="/assets/redesign/yousuf-headshot-cutout.webp" alt="" width={400} height={400} sizes="190px" className="absolute left-1/2 bottom-0 -translate-x-1/2 h-[112%] w-auto max-w-none grayscale contrast-125" />
+                  <div className="halftone absolute inset-0" />
+                </div>
+                <p className="text-[8px] italic mt-1">Yousuf Imran, 20 years carrying a quota, now founder of Mangosteen Studio.</p>
+                <div className="grid grid-cols-3 gap-2 mt-2">
+                  {[70, 55, 80].map((w) => (
+                    <div key={w} className="flex flex-col gap-[3px]">
+                      <span className="h-[3px] bg-paper-rule" /><span className="h-[3px] bg-paper-rule" /><span className="h-[3px] bg-paper-rule" /><span className="h-[3px] bg-paper-rule" style={{ width: `${w}%` }} />
+                    </div>
+                  ))}
+                </div>
               </div>
-              
-              <a 
-                href="mailto:yousuf@mangosteen.studio" 
-                className="inline-block border border-[#4a4a4a] rounded-full px-12 py-5 text-[#E0E0E0] hover:bg-[#3a3a3a] transition-all hover:scale-105 active:scale-95 font-bold uppercase tracking-[0.2em] text-[12px] bg-[#3a3a3a]/20 backdrop-blur-sm"
-              >
-                Email Me
+            </div>
+            <div className="flex-[1.4_1_420px] min-w-0 p-8 md:p-12 flex flex-col gap-4 justify-center">
+              <p className="font-display text-lg font-bold text-ink tracking-[-0.01em]">Business Insider</p>
+              <h3 className="font-display text-[26px] md:text-[32px] font-semibold leading-[1.2] text-body">I left Google after making nearly $1M in a year. Fears about layoffs and missing out on the AI boom gave me the push.</h3>
+              <p className="text-[15px] text-muted">By Jacob Zinkula · June 2026</p>
+              <p className="text-[17px] text-muted">How a 20-year enterprise seller walked away from a near-$1M year at Google Cloud to start building AI tools for account executives.</p>
+              <span className={`${btnPrimary} self-start mt-2`}>Read the story</span>
+            </div>
+          </a>
+          <div className="mt-5 bg-soft rounded-[20px] px-7 py-6 flex flex-wrap gap-4 items-center justify-between">
+            <p className="text-base text-body max-w-[640px]">Writing about AEs, leaving big tech, or AI and startups in Bangladesh? Yousuf is happy to talk.</p>
+            <a href="#speaking" className={`${btnOutline} px-[22px] py-3`}>Press inquiries</a>
+          </div>
+        </section>
+
+        {/* TOOLS */}
+        <section id="tools" className={`${section} pt-24`}>
+          <h2 className={h2}>Things I&apos;ve shipped for AEs</h2>
+          <p className={lead}>Built at <a href={links.studio} className="font-semibold text-ink underline underline-offset-4">Mangosteen Studio</a>. Most of them are free.</p>
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-5 mt-9">
+            {tools.map((t) => (
+              <a key={t.name} href={t.href} className={`${cardLink} bg-panel border border-line rounded-[20px] p-7 flex flex-col gap-2.5 hover:border-ink`}>
+                <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+                  <rect width="44" height="44" rx="12" fill="var(--color-soft)" />
+                  <g stroke="var(--color-accent)" strokeWidth="2.5">{t.icon}</g>
+                </svg>
+                <span className={kicker}>{t.tag}</span>
+                <h3 className={`font-display text-2xl font-semibold text-ink ${title}`}>{t.name}</h3>
+                <p className="text-[15px] text-muted">{t.blurb}</p>
               </a>
+            ))}
+          </div>
+        </section>
+
+        {/* READ WATCH LISTEN + LATEST */}
+        <section id="watch" className="bg-soft mt-24 py-[88px] px-4 md:px-8">
+          <div className="max-w-[1200px] mx-auto">
+            <h2 className={h2}>Read, watch, listen</h2>
+            <p className={lead}>Sales judgment for AEs and honest notes from the founder seat. Free, everywhere.</p>
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(210px,1fr))] gap-4 mt-9">
+              {channels.map((c) => (
+                <a key={c.name} id={c.id} href={c.href} className={`${cardLink} bg-panel rounded-[18px] p-6 flex flex-col gap-2 scroll-mt-6`}>
+                  <span className={kicker}>{c.tag}</span>
+                  <h3 className="font-display text-[22px] font-semibold text-ink">{c.name}</h3>
+                  <p className="text-sm text-muted">{c.blurb}</p>
+                  <span className={`font-semibold text-sm text-ink ${title}`}>{c.cta}</span>
+                </a>
+              ))}
             </div>
-            
-            <div className="relative shrink-0">
-              <div className="absolute -inset-6 border border-dashed border-[#4a4a4a]/30 rounded-lg pointer-events-none -z-10"></div>
-              <img 
-                src="/avatar_links_sketch.png" 
-                alt="Yousuf Imran" 
-                className="w-56 h-56 md:w-96 md:h-96 object-cover grayscale opacity-90 border border-[#4a4a4a] bg-[#3a3a3a]/50 shadow-[30px_30px_0px_rgba(0,0,0,0.3)]"
-              />
+
+            <h3 className="font-display text-[26px] font-semibold text-ink mt-14">Latest</h3>
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-5 mt-5">
+              <a href={links.youtube} className={`${cardLink} bg-panel rounded-[18px] overflow-hidden flex flex-col`}>
+                <div className="h-[168px] bg-ink relative flex items-center justify-center">
+                  <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="var(--color-accent)" /><path d="M26 21l18 11-18 11z" fill="var(--color-panel)" /></svg>
+                  <span className="absolute right-3 bottom-2.5 bg-white/15 text-white text-xs px-2 py-0.5 rounded-md">2:10:08</span>
+                </div>
+                <div className="px-[22px] pt-5 pb-6">
+                  <span className={kicker}>Podcast · with Oli Ahad</span>
+                  <h3 className={`font-display text-[21px] font-semibold text-ink mt-1.5 leading-[1.2] ${title}`}>The truth about AI in Bangladesh</h3>
+                </div>
+              </a>
+              <a href="#writing" className={`${cardLink} bg-panel rounded-[18px] p-6 flex flex-col gap-2.5`}>
+                <span className={kicker}>Note · founder life</span>
+                <h3 className={`font-display text-[21px] font-semibold text-ink leading-[1.2] ${title}`}>i can&apos;t make feeling certain a requirement for doing the work</h3>
+                <p className="text-[15px] text-muted">On planning mode, uncertainty and shipping before you feel ready.</p>
+                <span className="text-[13px] text-muted mt-auto">Dec 2026 · 2 min read</span>
+              </a>
+              <Link href="/writing/top-earning-aes-are-lazy" className={`${cardLink} bg-panel rounded-[18px] p-6 flex flex-col gap-2.5`}>
+                <span className={kicker}>Essay · selling</span>
+                <h3 className={`font-display text-[21px] font-semibold text-ink leading-[1.2] ${title}`}>top earning AEs are lazy</h3>
+                <p className="text-[15px] text-muted">The best reps close fewer deals. They&apos;re just better at picking where to spend their time.</p>
+                <span className="text-[13px] text-muted mt-auto">Essay · 3 min read</span>
+              </Link>
             </div>
+          </div>
+        </section>
+
+        {/* PROOF */}
+        <section className={`${section} py-[72px]`} aria-label="Career highlights">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-6 border-t-2 border-ink pt-8">
+            {proofStats.map((s) => (
+              <div key={s.value}>
+                <p className="font-display text-[44px] md:text-[52px] font-semibold text-accent leading-none">{s.value}</p>
+                <p className="text-[15px] text-muted mt-2">{s.label}</p>
+              </div>
+            ))}
           </div>
         </section>
 
         {/* ABOUT */}
-        <section className="mb-32" id="about">
-          <div className="flex items-center gap-4 mb-8">
-            <h3 className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#A3A3A3]">About</h3>
-            <div className="h-[1px] flex-1 bg-[#4a4a4a]/30"></div>
+        <section id="about" className={`${section} pb-24 flex flex-wrap gap-14`}>
+          <div className="flex-[1_1_320px] min-w-0">
+            <h2 className={h2}>A seller who decided to build</h2>
+            <div className="relative mt-7 w-full max-w-[440px] h-[300px] rounded-[20px] overflow-hidden">
+              <Image src="/assets/redesign/dhaka-team.webp" alt="The Mangosteen Studio team working together in Dhaka" fill sizes="(max-width: 480px) 100vw, 440px" className="object-cover object-[25%_70%]" />
+            </div>
+            <p className="text-sm text-muted mt-2.5">Late night build session with the team in Dhaka</p>
           </div>
-          <div className="max-w-3xl space-y-8 text-[#C8C8C8] text-lg md:text-xl leading-relaxed">
-            <p>
-              I spent two decades in enterprise sales — carrying quota at <strong className="text-[#E0E0E0] font-normal">Google Cloud</strong> and <strong className="text-[#E0E0E0] font-normal">Salesforce</strong>, closing over <strong className="text-[#E0E0E0] font-normal">$100M</strong> in deals across AI, cloud, and SaaS. I've lived every stage of the GTM motion from the inside: greenfield territories, seven-figure expansions, boardroom closes, and every brutal Q4 in between.
-            </p>
-            <p>
-              In 2026 I walked away from a million-dollar year to build something I couldn't stop thinking about.
-            </p>
-            <p>
-              I'm not a VC-backed founder with a pitch deck and a timeline. I'm a seller who got tired of waiting for someone else to build the tools that actually help AEs do their jobs — and decided to build them myself.
-            </p>
-            <p>
-              That's <strong className="text-[#E0E0E0] font-normal">Mangosteen Studio</strong>. And this is the journal of how it's going.
-            </p>
+          <div className="flex-[2_1_520px] min-w-0 flex flex-col gap-[18px] text-lg text-body max-w-[680px]">
+            <p>I spent two decades in enterprise sales, carrying quota at Salesforce and then six years at Google Cloud. Greenfield territories, seven-figure expansions, boardroom closes and every brutal Q4 in between.</p>
+            <p>In April 2026 I walked away from a nearly million-dollar year to build the tools I always wished I had. Business Insider told that story. This site is the rest of it.</p>
+            <p>I&apos;m not a VC-backed founder with a pitch deck and a timeline. I&apos;m a seller building from San Francisco and Dhaka with a small team at Mangosteen Studio, and I don&apos;t know yet if I&apos;ll make it. I&apos;ll write it all down either way.</p>
           </div>
         </section>
 
-        {/* THE STUDIO */}
-        <section className="mb-32" id="studio">
-           <div className="flex items-center gap-4 mb-8">
-             <h3 className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#A3A3A3]">The Studio</h3>
-             <div className="h-[1px] flex-1 bg-[#4a4a4a]/30"></div>
-           </div>
-           <div className="card-border p-8 md:p-12 bg-[#1a1a1a]/85 backdrop-blur-md relative group border-[#555555] shadow-xl">
-             <div className="flex flex-col md:flex-row justify-between items-start mb-8 gap-6">
-               <div>
-                 <h4 className="text-xl md:text-2xl text-[#E0E0E0] font-bold">Mangosteen Studio</h4>
-                 <p className="text-[10px] text-[#A3A3A3] uppercase tracking-widest mt-2">{`AI product lab for GTM teams and beyond`}</p>
-               </div>
-               <a href="https://mangosteen.studio" target="_blank" rel="noopener noreferrer" className="text-[10px] md:text-xs border border-[#4a4a4a] rounded px-4 py-2 flex items-center gap-2 hover:bg-[#323232] transition-colors text-[#A3A3A3] bg-[#323232]/30">
-                 visit studio <ArrowUpRight size={12} strokeWidth={1.5} />
-               </a>
-             </div>
-             <p className="max-w-3xl text-lg leading-relaxed text-[#C8C8C8]">
-               We build at the intersection of go-to-market intelligence, prosumer productivity, and consumer mobile. The philosophy is simple: build what you know, ship it free, grow it into something real. Distribution first. Always.
-             </p>
-           </div>
-        </section>
-
-        {/* FREE TOOLS */}
-        <section className="mb-32" id="tools">
-           <div className="flex items-center gap-4 mb-8">
-             <h3 className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#A3A3A3]">Free Tools</h3>
-             <div className="h-[1px] flex-1 bg-[#4a4a4a]/30"></div>
-           </div>
-           <div className="mb-8 max-w-3xl">
-             <p className="text-xl md:text-2xl text-[#E0E0E0] leading-relaxed mb-4">
-               Free tools for account executives.
-             </p>
-             <p className="text-[#B8B8B8] leading-relaxed">
-               A few of the products we put into the world early, before the rest of the platform catches up.
-             </p>
-           </div>
-           <div className="grid gap-6 md:grid-cols-3">
-             {[
-               {
-                 name: 'Territory News',
-                 url: 'https://territory.news',
-                 domain: 'territory.news',
-                 label: 'Signals',
-                 description: 'A stronger alternative to Google Alerts for AEs. Better signals, smarter timing, cleaner account monitoring.'
-               },
-               {
-                 name: 'Crush Quota',
-                 url: 'https://crushquota.ai',
-                 domain: 'crushquota.ai',
-                 label: 'Prospecting',
-                 description: 'A free AE workflow for finding angles, sharpening outreach, and getting to a stronger first message faster.'
-               },
-               {
-                 name: 'Greenfield',
-                 url: 'https://greenfield.tools',
-                 domain: 'greenfield.tools',
-                 label: 'New Logo',
-                 description: 'A systematic way to break open greenfield accounts and build a point of view before you ask for the meeting.'
-               }
-             ].map((tool) => (
-               <a
-                 key={tool.name}
-                 href={tool.url}
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 className="group card-border bg-[#161616]/85 p-6 md:p-7 backdrop-blur-md transition-all hover:border-[#6a6a6a] hover:bg-[#202020]/90 hover:-translate-y-1"
-               >
-                 <div className="flex items-center justify-between gap-4 mb-6">
-                   <span className="text-[10px] uppercase tracking-[0.25em] text-[var(--color-brand-green)]">
-                     {tool.label}
-                   </span>
-                   <span className="text-[11px] uppercase tracking-widest text-[#7A7A7A] group-hover:text-[#A3A3A3] transition-colors">
-                     live
-                   </span>
-                 </div>
-                 <h4 className="text-[#F0F0F0] text-xl font-medium mb-3 group-hover:text-white transition-colors">
-                   {tool.name}
-                 </h4>
-                 <p className="text-[#B8B8B8] leading-relaxed mb-6">
-                   {tool.description}
-                 </p>
-                 <div className="flex items-center justify-between text-[11px] uppercase tracking-widest text-[#8A8A8A]">
-                   <span>{tool.domain}</span>
-                   <span className="flex items-center gap-2 group-hover:text-[var(--color-brand-green)] transition-colors">
-                     visit <ArrowUpRight size={12} strokeWidth={1.25} />
-                   </span>
-                 </div>
-               </a>
-             ))}
-           </div>
-        </section>
-
-        {/* WRITING */}
-        <section className="mb-32" id="writing">
-           <div className="flex items-center gap-4 mb-8">
-             <h3 className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#A3A3A3]">Writing</h3>
-             <div className="h-[1px] flex-1 bg-[#4a4a4a]/30"></div>
-           </div>
-           <div className="flex flex-col border-t border-[#4a4a4a] mb-32">
-             {/* [Existing article links preserved...] */}
-             <Link href="/writing/compute-is-the-new-oil" className="flex justify-between items-center border-b border-[#4a4a4a] py-8 group">
-               <span className="text-[#F0F0F0] group-hover:text-[var(--color-brand-green)] transition-colors text-lg md:text-xl font-medium">The Compute War for SaaS Sales</span>
-               <span className="text-[11px] text-[#A3A3A3] tracking-widest flex items-center gap-2 whitespace-nowrap">2025 <ArrowUpRight size={12} strokeWidth={1} /></span>
-             </Link>
-             <Link href="/writing/purpose" className="flex justify-between items-center border-b border-[#4a4a4a] py-8 group">
-               <span className="text-[#F0F0F0] group-hover:text-[var(--color-brand-green)] transition-colors text-lg md:text-xl font-medium">i used to want to be rich</span>
-               <span className="text-[11px] text-[#A3A3A3] tracking-widest flex items-center gap-2 whitespace-nowrap">2024 <ArrowUpRight size={12} strokeWidth={1} /></span>
-             </Link>
-             <Link href="/writing/ae-career-path" className="flex justify-between items-center border-b border-[#4a4a4a] py-8 group">
-               <span className="text-[#F0F0F0] group-hover:text-[var(--color-brand-green)] transition-colors text-lg md:text-xl font-medium">it's okay to be an AE your entire career</span>
-               <span className="text-[11px] text-[#A3A3A3] tracking-widest flex items-center gap-2 whitespace-nowrap">2024 <ArrowUpRight size={12} strokeWidth={1} /></span>
-             </Link>
-             <Link href="/writing/top-earning-aes-are-lazy" className="flex justify-between items-center border-b border-[#4a4a4a] py-8 group">
-               <span className="text-[#F0F0F0] group-hover:text-[var(--color-brand-green)] transition-colors text-lg md:text-xl font-medium">top earning AEs are lazy</span>
-               <span className="text-[11px] text-[#A3A3A3] tracking-widest flex items-center gap-2 whitespace-nowrap">2024 <ArrowUpRight size={12} strokeWidth={1} /></span>
-             </Link>
-           </div>
-        </section>
-
-        {/* ADVISORY */}
-        <section className="mb-32" id="advisory">
-           <div className="flex items-center gap-4 mb-8">
-             <h3 className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#A3A3A3]">Advising</h3>
-             <div className="h-[1px] flex-1 bg-[#4a4a4a]/30"></div>
-           </div>
-           
-           <div className="grid md:grid-cols-2 gap-16">
-             <div>
-               <p className="text-xl md:text-2xl text-[#E0E0E0] leading-relaxed mb-8">
-                 Selective startup advisory & AE performance coaching.
-               </p>
-               <p className="text-[#C0C0C0] mb-8 leading-relaxed">
-                 In addition to my role at Mangosteen Studio, I work with startups on an advisory basis, helping them form their go-to-market strategy. I also work with high-performing AEs on a very limited basis to level up their game.
-               </p>
-               <div className="space-y-4">
-                 <div className="flex items-center gap-3 text-[12px] uppercase tracking-widest text-[#A3A3A3]">
-                   <span className="w-1 h-1 bg-[#4a4a4a] rounded-full"></span>
-                   GTM Strategy Formation
-                 </div>
-                 <div className="flex items-center gap-3 text-[12px] uppercase tracking-widest text-[#A3A3A3]">
-                   <span className="w-1 h-1 bg-[#4a4a4a] rounded-full"></span>
-                   AE Performance Coaching
-                 </div>
-                 <div className="flex items-center gap-3 text-[12px] uppercase tracking-widest text-[#A3A3A3]">
-                   <span className="w-1 h-1 bg-[#4a4a4a] rounded-full"></span>
-                   Fractional GTM Intelligence
-                 </div>
-               </div>
-             </div>
-             
-             <div className="bg-[#1a1a1a]/85 border border-[#5a5a5a] p-8 rounded-lg backdrop-blur-md shadow-xl">
-               <AdvisoryForm />
-             </div>
-           </div>
-        </section>
-
-        {/* FIND ME */}
-        <section className="mb-32">
-           <div className="flex items-center gap-4 mb-8">
-             <h3 className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#A3A3A3]">Find Me</h3>
-             <div className="h-[1px] flex-1 bg-[#4a4a4a]/30"></div>
-           </div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              {[
-                { name: "LinkedIn", handle: "/in/yousufimran", url: "https://linkedin.com/in/yousufimran", icon: <Linkedin size={22} />, color: "#0077b5" },
-                { name: "X", handle: "@mangosteenceo", url: "https://x.com/mangosteenceo", icon: <Twitter size={22} />, color: "#E0E0E0" },
-                { name: "TikTok", handle: "@yousuf_imran", url: "https://tiktok.com/@yousuf_imran", icon: <Music2 size={22} />, color: "#ff0050" },
-                { name: "YouTube", handle: "@yousufimran", url: "https://www.youtube.com/@yousufimran", icon: <Youtube size={22} />, color: "#ff0000" }
-              ].map((social) => (
-                <a key={social.name} href={social.url} target="_blank" rel="noopener noreferrer" className="border border-[#555555] p-8 rounded-xl bg-[#141414]/80 backdrop-blur-md hover:bg-[#252525]/90 hover:scale-[1.03] hover:border-[#707070] transition-all group">
-                  <div className="mb-5" style={{ color: social.color }}>{social.icon}</div>
-                  <div className="text-[14px] uppercase tracking-widest text-[#A3A3A3] mb-2 group-hover:text-[#E0E0E0] transition-colors font-bold">
-                    {social.name}
-                  </div>
-                  <div className="text-[#E0E0E0] text-[13px] group-hover:text-[var(--color-brand-green)] transition-colors">
-                    {social.handle}
-                  </div>
-                </a>
-              ))}
-           </div>
-        </section>
-                {/* FOOTER */}
-        <footer className="pt-8 pb-12 flex flex-col md:flex-row justify-between items-center text-[11px] md:text-xs tracking-widest uppercase text-[#606060]">
-          <div className="mb-4 md:mb-0">© 2026 Yousuf Imran · mangosteen.studio</div>
-          <div className="flex gap-6">
-            <a href="https://linkedin.com/in/yousufimran" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--color-brand-green)] transition-colors">LinkedIn</a>
-            <a href="https://x.com/mangosteenceo" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--color-brand-green)] transition-colors">X</a>
-            <a href="https://yousufimran.com/links" className="hover:text-[var(--color-brand-green)] transition-colors">Links</a>
+        {/* SPEAKING */}
+        <section id="speaking" className={section}>
+          <div className="bg-panel border border-line rounded-[28px] p-8 md:p-12 flex flex-wrap gap-10">
+            <div className="flex-[1_1_380px] min-w-0">
+              <p className="inline-block bg-soft text-ink text-sm font-semibold px-3.5 py-1.5 rounded-full mb-[18px]">In Dhaka for most of December</p>
+              <h2 className="font-display font-semibold text-[34px] md:text-[40px] leading-[1.05] text-ink">Speaking and podcasts</h2>
+              <p className="text-[17px] text-muted mt-3.5">I love long conversations. If your show, team or event wants an honest take from someone who sold for 20 years and is now building, let&apos;s talk.</p>
+              <a href="#speaking" className={`${btnPrimary} mt-6`}>Book a conversation</a>
+              <p className="text-sm text-muted mt-[18px]">I also take on a few advisory clients for GTM strategy and AE coaching.</p>
+            </div>
+            <div className="flex-[1_1_380px] min-w-0 flex flex-col gap-3">
+              <p className="text-sm font-semibold text-muted">Topics</p>
+              <ul className="flex flex-col gap-3">
+                {topics.map((t) => (
+                  <li key={t} className="flex gap-3 items-center px-[18px] py-4 bg-page rounded-[14px]">
+                    <span className="w-2.5 h-2.5 rounded-full bg-accent flex-none" aria-hidden="true" />
+                    <span className="text-base font-medium">{t}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-        </footer>
-      </div>
+        </section>
+
+        {/* SUBSCRIBE (UI only, not connected to any email service yet) */}
+        <section id="subscribe" className={`${section} py-24`}>
+          <div className="bg-accent text-white rounded-[28px] px-6 md:px-12 py-16 flex flex-col items-center text-center gap-3.5">
+            <h2 className="font-display font-semibold text-[36px] md:text-[48px] leading-[1.05]">One honest note a week</h2>
+            <p className="text-lg text-white max-w-[540px]">Sales judgment and founder notes, straight to your inbox. No spam, no AI-written filler.</p>
+            {/* A div, not a form: with no handler, Enter would put the email in the URL. */}
+            <div role="group" aria-label="Subscribe by email" className="flex flex-wrap gap-2.5 mt-3.5 justify-center w-full max-w-[520px]">
+              <label htmlFor="subscribe-email" className="sr-only">Email address</label>
+              <input id="subscribe-email" name="email" type="email" autoComplete="email" placeholder="you@company.com" className="flex-[1_1_260px] min-w-0 text-base px-5 py-[15px] rounded-full bg-panel text-body placeholder:text-muted" />
+              <button type="button" className="bg-ink text-white text-base font-semibold px-[26px] py-[15px] rounded-full cursor-pointer hover:bg-body">Subscribe</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* FOOTER */}
+      <footer className="border-t border-line">
+        <div className={`${section} pt-10 pb-14 flex flex-wrap gap-8 justify-between`}>
+          <div className="flex flex-col gap-2 max-w-[380px]">
+            <Signature className="text-[36px]" />
+            <p className="text-[15px] text-muted">{authorshipLine}</p>
+          </div>
+          <div className="flex flex-wrap gap-12 text-[15px]">
+            {footerCols.map((col) => (
+              <div key={col.head} className="flex flex-col gap-2">
+                <b className="text-ink">{col.head}</b>
+                {col.items.map(([label, href]) => (
+                  <a key={label} href={href} className="text-muted underline underline-offset-4 decoration-1 hover:text-ink">{label}</a>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+        <p className={`${section} pb-8 text-[13px] text-muted`}>© 2026 Yousuf Imran</p>
+      </footer>
     </div>
   );
 }
