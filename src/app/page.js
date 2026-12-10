@@ -29,7 +29,7 @@ const tools = [
 const channels = [
   { id: 'writing', href: '#writing', tag: 'Essays and notes', name: 'Writing', blurb: 'What 20 years of quota taught me, one post at a time.', cta: 'Read →' },
   { href: links.youtube, tag: 'Long-form video', name: 'YouTube', blurb: 'Founder life, Bangladesh, AI and GTM, plus every launch.', cta: 'Watch →' },
-  { href: '#watch', tag: 'Guest appearances', name: 'Podcasts', blurb: 'Long conversations on AI, selling and building from Dhaka.', cta: 'Listen →' },
+  { href: links.oliAhadEpisode, tag: 'Guest appearances', name: 'Podcasts', blurb: 'Long conversations on AI, selling and building from Dhaka.', cta: 'Listen →' },
   { href: links.linkedin, tag: linkedinFollowers, name: 'LinkedIn', blurb: 'Daily takes on AE life. Written by me, not an AI.', cta: 'Follow →' },
 ];
 
@@ -84,7 +84,7 @@ export default function Home() {
             <p className="text-[19px] text-muted mt-6 max-w-[520px]">20 years carrying a quota at Salesforce and Google Cloud. Now building the tools I wished I had, and writing down what I learn from the founder seat.</p>
             <div className="flex flex-wrap gap-3 mt-8">
               <a href="#writing" className={btnPrimary}>Read the latest</a>
-              <a href="#watch" className={btnOutline}>Watch the podcast</a>
+              <a href={links.oliAhadEpisode} {...newTab(links.oliAhadEpisode)} className={btnOutline}>Watch the podcast</a>
             </div>
             <p className="text-[14px] text-muted mt-7">As featured in <a href="#press" className="text-ink font-semibold underline underline-offset-4">Business Insider</a></p>
           </div>
