@@ -39,6 +39,8 @@ export const toolUrls = {
 
 export const links = {
   youtube: "https://www.youtube.com/@yousufimran",
+  // Oli Ahad episode, found on @yousufimran 2026-12-10 (2:10:08).
+  oliAhadEpisode: "https://www.youtube.com/watch?v=EKJFBnNpdt8",
   linkedin: "https://linkedin.com/in/yousufimran",
   tiktok: "https://tiktok.com/@yousuf_imran",
   studio: "https://mangosteen.studio",
