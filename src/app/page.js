@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Ban, Newspaper, TrendingUp, MessageSquareText } from 'lucide-react';
+import { Ban, Newspaper, TrendingUp, MessageSquareText, Bitcoin, Mail } from 'lucide-react';
 import { nowCard, proofStats, linkedinFollowers, authorshipLine, xUrl, toolUrls, links } from '@/content/home';
 
 const btn = 'inline-block rounded-full px-6 py-3.5 font-semibold no-underline';
@@ -15,15 +15,22 @@ const section = 'max-w-[1264px] mx-auto px-4 md:px-8';
 // YouTube opens in a new tab.
 const newTab = (href) => (href.includes("youtube.com") ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
-const tools = [
-  { name: 'DeadAccount', href: toolUrls.deadAccount, tag: '2026 · Flagship', blurb: 'Agentic account prioritization. Know which accounts are alive before you spend a week on them.',
-    icon: Ban },
-  { name: 'Territory News', href: toolUrls.territoryNews, tag: '2026 · Free', blurb: 'The free alternative to Google Alerts. One Monday briefing on what happened, why it matters and the door it opens.',
-    icon: Newspaper },
-  { name: 'Greenfield', href: toolUrls.greenfield, tag: '2026 · Free', blurb: 'AI workflows for new logos, account expansion, executive briefings and a sharper point of view.',
-    icon: TrendingUp },
-  { name: 'CrushQuota', href: toolUrls.crushQuota, tag: '2026 · Free', blurb: 'Practical AI prompts for every stage of the sales cycle, written by someone who carried the bag.',
-    icon: MessageSquareText },
+// Tools shelf copy from Hasib's mockup update (2026-12-13).
+const appGroups = [
+  { title: 'Published apps for AEs', cols: 'md:grid-cols-3', apps: [
+    { name: 'Greenfield', href: toolUrls.greenfield, domain: 'greenfield.tools', tag: 'Free', icon: TrendingUp,
+      blurb: 'AI skills for AEs: new-logo prospecting, meeting prep, executive briefings and account reviews.' },
+    { name: 'Territory News', href: toolUrls.territoryNews, domain: 'territory.news', tag: 'Free', icon: Newspaper,
+      blurb: 'The Google Alerts alternative for AEs. News on your accounts, filtered to sales signals, in one Monday briefing.' },
+    { name: 'CrushQuota', href: toolUrls.crushQuota, domain: 'crushquota.ai', tag: 'Free, no login', icon: MessageSquareText,
+      blurb: '520+ copy-paste AI prompts for research, cold email, discovery and negotiation.' },
+  ] },
+  { title: 'Published apps for everyone', cols: 'sm:grid-cols-2', apps: [
+    { name: 'Bitcoin Canvas', href: toolUrls.bitcoinCanvas, domain: 'bitcoincanvas.app', tag: 'Free on iPhone and Android', icon: Bitcoin,
+      blurb: 'What moved Bitcoin today, and why, explained by an AI guide named Penny.' },
+    { name: 'Rescript Journal', href: toolUrls.rescriptJournal, domain: 'rescriptjournal.com', tag: 'Web and mobile', icon: Mail,
+      blurb: 'A private journal for unsent letters, for breakups, grief and the goodbyes you never got to say.' },
+  ] },
 ];
 
 const channels = [
@@ -167,18 +174,33 @@ export default function Home() {
 
         {/* TOOLS */}
         <section id="tools" className={`${section} pt-24`}>
-          <h2 className={h2}>Things I&apos;ve shipped for AEs</h2>
+          <h2 className={h2}>Things I&apos;ve shipped</h2>
           <p className={lead}>Built at <a href={links.studio} className="font-semibold text-ink underline underline-offset-4">Mangosteen Studio</a>. Most of them are free.</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-9">
-            {tools.map((t) => (
-              <a key={t.name} href={t.href} className={`${cardLink} bg-panel border border-line rounded-[20px] p-7 flex flex-col gap-2.5 hover:border-ink`}>
-                <span className="w-11 h-11 rounded-xl bg-soft text-accent flex items-center justify-center" aria-hidden="true"><t.icon size={22} strokeWidth={2} /></span>
-                <span className={kicker}>{t.tag}</span>
-                <h3 className={`font-display text-[24px] font-semibold text-ink`}>{t.name}</h3>
-                <p className="text-[15px] text-muted">{t.blurb}</p>
-              </a>
-            ))}
-          </div>
+          <a href={toolUrls.deadAccount} className={`${cardLink} mt-9 bg-panel border border-line rounded-[24px] p-8 flex flex-wrap gap-6 items-center hover:border-ink`}>
+            <span className="w-[72px] h-[72px] rounded-[20px] bg-ink text-white flex items-center justify-center flex-none" aria-hidden="true"><Ban size={36} strokeWidth={2} /></span>
+            <div className="flex-[1_1_420px] min-w-0">
+              <span className={kicker}>2026 · Flagship</span>
+              <h3 className="font-display text-[30px] font-semibold text-ink mt-1">DeadAccount</h3>
+              <p className="text-[16px] text-muted mt-1.5">Agentic account prioritization. Know which accounts are alive before you spend a week on them.</p>
+            </div>
+            <span className="bg-ink text-white rounded-full px-6 py-3.5 font-semibold">{nowCard.ctaLabel}</span>
+          </a>
+          {appGroups.map((g) => (
+            <div key={g.title}>
+              <h3 className="font-display text-[18px] font-semibold text-ink mt-10">{g.title}</h3>
+              <div className={`grid grid-cols-1 ${g.cols} gap-5 mt-4`}>
+                {g.apps.map((t) => (
+                  <a key={t.name} href={t.href} className={`${cardLink} bg-panel border border-line rounded-[20px] p-[26px] flex flex-col gap-2.5 hover:border-ink`}>
+                    <span className="w-11 h-11 rounded-xl bg-soft text-accent flex items-center justify-center" aria-hidden="true"><t.icon size={22} strokeWidth={2} /></span>
+                    <span className={kicker}>{t.tag}</span>
+                    <h4 className="font-display text-[22px] font-semibold text-ink">{t.name}</h4>
+                    <p className="text-[15px] text-muted">{t.blurb}</p>
+                    <span className="mt-auto text-[14px] font-semibold text-ink">{t.domain}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
         </section>
 
         {/* READ WATCH LISTEN + LATEST */}

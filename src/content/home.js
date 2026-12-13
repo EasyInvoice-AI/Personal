@@ -35,6 +35,9 @@ export const toolUrls = {
   territoryNews: "https://territory.news",
   greenfield: "https://greenfield.tools",
   crushQuota: "https://crushquota.ai",
+  // Checked live 2026-12-13 by page title.
+  bitcoinCanvas: "https://bitcoincanvas.app",
+  rescriptJournal: "https://rescriptjournal.com",
 };
 
 export const links = {
