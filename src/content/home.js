@@ -5,8 +5,9 @@
 export const nowCard = {
   title: "DeadAccount is live for AEs",
   // TODO(confirm): the free-scan link target.
-  ctaLabel: "Run a free scan",
-  ctaHref: "https://deadaccount.ai",
+  ctaLabel: "Take the territory health scorecard",
+  // Yousuf, 2026-12-13: funnel to the free scorecard (for AEs, sales managers, RevOps).
+  ctaHref: "https://deadaccount.ai/scorecard",
   // TODO(confirm): deadaccount.ai said "5 accounts free" on 2026-12-09; confirm the offer.
   note: "Your first five accounts are free",
 };

@@ -17,7 +17,7 @@ const newTab = (href) => (href.includes("youtube.com") ? { target: "_blank", rel
 
 // Tools shelf copy from Hasib's mockup update (2026-12-13).
 const appGroups = [
-  { title: 'Published apps for AEs', cols: 'md:grid-cols-3', apps: [
+  { title: 'Free resources for sellers', cols: 'md:grid-cols-3', apps: [
     { name: 'Greenfield', href: toolUrls.greenfield, domain: 'greenfield.tools', tag: 'Free', icon: TrendingUp,
       blurb: 'AI skills for AEs: new-logo prospecting, meeting prep, executive briefings and account reviews.' },
     { name: 'Territory News', href: toolUrls.territoryNews, domain: 'territory.news', tag: 'Free', icon: Newspaper,
@@ -25,7 +25,7 @@ const appGroups = [
     { name: 'CrushQuota', href: toolUrls.crushQuota, domain: 'crushquota.ai', tag: 'Free, no login', icon: MessageSquareText,
       blurb: '520+ copy-paste AI prompts for research, cold email, discovery and negotiation.' },
   ] },
-  { title: 'Published apps for everyone', cols: 'sm:grid-cols-2', apps: [
+  { title: 'Our mobile studio', cols: 'sm:grid-cols-2', apps: [
     { name: 'Bitcoin Canvas', href: toolUrls.bitcoinCanvas, domain: 'bitcoincanvas.app', tag: 'Free on iPhone and Android', icon: Bitcoin,
       blurb: 'What moved Bitcoin today, and why, explained by an AI guide named Penny.' },
     { name: 'Rescript Journal', href: toolUrls.rescriptJournal, domain: 'rescriptjournal.com', tag: 'Web and mobile', icon: Mail,
@@ -55,15 +55,6 @@ const footerCols = [
 
 function Signature({ as: Tag = 'span', className = '' }) {
   return <Tag className={`font-[family-name:var(--font-script)] lowercase text-ink leading-none ${className}`}>yousuf imran</Tag>;
-}
-
-function Badge({ name, status, live, className }) {
-  return (
-    <div className={`absolute bg-panel border border-line rounded-xl px-3.5 py-2.5 text-[13px] shadow-[0_8px_20px_-10px_color-mix(in_srgb,var(--color-ink)_35%,transparent)] ${className}`}>
-      <b className="text-ink">{name}</b><br />
-      <span className={live ? 'text-accent font-semibold' : 'text-muted'}>{status}</span>
-    </div>
-  );
 }
 
 export default function Home() {
@@ -112,8 +103,6 @@ export default function Home() {
             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-2 w-[min(344px,78%)] aspect-[344/430] rounded-[22px] bg-ink shadow-[14px_14px_0_var(--color-accent)] overflow-hidden">
               <Image src="/assets/redesign/yousuf-podcast.webp" alt="Yousuf Imran speaking on a podcast" fill priority sizes="344px" className="object-cover" />
             </div>
-            <Badge name="Northwind" status="Alive · worth a call" live className="left-[6%] top-[9%]" />
-            <Badge name="Globex" status="Acquired · skip it" className="right-[5%] bottom-[10%]" />
           </div>
         </section>
 
@@ -175,8 +164,7 @@ export default function Home() {
         {/* TOOLS */}
         <section id="tools" className={`${section} pt-24`}>
           <h2 className={h2}>Things I&apos;ve shipped</h2>
-          <p className={lead}>Built at <a href={links.studio} className="font-semibold text-ink underline underline-offset-4">Mangosteen Studio</a>. Most of them are free.</p>
-          <a href={toolUrls.deadAccount} className={`${cardLink} mt-9 bg-panel border border-line rounded-[24px] p-8 flex flex-wrap gap-6 items-center hover:border-ink`}>
+          <a href={nowCard.ctaHref} className={`${cardLink} mt-9 bg-panel border border-line rounded-[24px] p-8 flex flex-wrap gap-6 items-center hover:border-ink`}>
             <span className="w-[72px] h-[72px] rounded-[20px] bg-ink text-white flex items-center justify-center flex-none" aria-hidden="true"><Ban size={36} strokeWidth={2} /></span>
             <div className="flex-[1_1_420px] min-w-0">
               <span className={kicker}>2026 · Flagship</span>
