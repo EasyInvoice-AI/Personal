@@ -8,6 +8,39 @@
   --color-border-dark: #4a4a4a;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --font-serif: var(--font-serif), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+
+  /* Redesign palette, from docs/redesign/modification-plan.html */
+  --color-page: #F7F4EF;
+  --color-ink: #241B52; /* primary: night indigo (was plum #3A1D42) */
+  --color-accent: #B0185A;
+  --color-body: #1D1320;
+  --color-muted: #62566A;
+  --color-line: #E3DBE6;
+  --color-soft: #EFE6F1;
+  --color-panel: #FFFFFF;
+  /* Primary button look, from the podcast thumbnail: night indigo with a violet glow */
+  --color-charcoal: #1C1A1F; /* neutral for store buttons */
+  --color-night: #0F0C24;
+  --color-night-2: #241B52;
+  --color-glow: #6B4CE0;
+  --color-on-ink: #DCCFE0;
+  --color-on-ink-accent: #E9B6CD;
+  /* DeadAccount brand, from deadaccount-website app/globals.css */
+  --color-da-forest: #1F3A2E;
+  --color-da-forest-muted: #28473A;
+  --color-da-cream: #F2EDE2;
+  --color-da-on-forest: #C9D3CC;
+  --color-da-brass-light: #C4A06E;
+  --color-da-forest-deep: #142820;
+  /* Newsprint greys for the press clipping */
+  --color-paper: #F2F3F0;
+  --color-paper-shade: #D9DCD8;
+  --color-paper-rule: #9A9D99;
+  --color-newsprint: #111111;
+
+  /* Trial: Newsreader + Inter. Before: Fraunces; originally Poppins + Montserrat. */
+  --font-display: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
@@ -18,4 +51,70 @@ body {
 .card-border {
   border: 1px solid var(--color-border-dark);
   border-radius: 8px;
+}
+
+/* Homepage: visible keyboard focus everywhere */
+.home a:focus-visible,
+.home button:focus-visible,
+.home input:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Newspaper halftone over the press clipping photo */
+.halftone {
+  background-image: radial-gradient(color-mix(in srgb, var(--color-newsprint) 28%, transparent) 1px, transparent 1.3px);
+  background-size: 4px 4px;
+  mix-blend-mode: multiply;
+}
+
+/* DeadAccount plate: same gradient as deadaccount.ai's stat plates */
+.da-plate {
+  background: linear-gradient(135deg, var(--color-da-forest-muted) 0%, var(--color-da-forest) 50%, var(--color-da-forest-deep) 100%);
+}
+
+/* Primary buttons: night indigo with a violet glow (the podcast thumbnail's look) */
+.btn-glow {
+  color: #fff;
+  background:
+    radial-gradient(100% 120% at 50% 0%, color-mix(in srgb, var(--color-glow) 28%, transparent) 0%, transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-night-2) 85%, var(--color-night)), var(--color-night));
+  border: 1px solid color-mix(in srgb, var(--color-glow) 25%, transparent);
+  transition: filter .15s;
+}
+.btn-glow:hover { filter: brightness(1.18); }
+/* Secondary buttons: same indigo as an outline */
+.btn-glow-outline {
+  color: var(--color-night-2);
+  border: 1.5px solid color-mix(in srgb, var(--color-glow) 60%, var(--color-night-2));
+  background: color-mix(in srgb, var(--color-glow) 5%, transparent);
+}
+.btn-glow-outline:hover { background: color-mix(in srgb, var(--color-glow) 12%, transparent); }
+
+/* Marker highlight under key words: a hand-drawn magenta brush stroke */
+.mark {
+  position: relative;
+  color: var(--color-ink);
+  font-weight: 600;
+  background: none;
+  white-space: nowrap;
+}
+.mark::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -0.18em;
+  height: 0.42em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C 50 3, 110 3, 198 7' stroke='%23B0185A' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+
+/* Writing pages: brush stroke under each piece's header */
+.article header { position: relative; padding-bottom: 2rem; margin-bottom: 2.5rem !important; }
+.article header::after {
+  content: ""; position: absolute; left: 0; bottom: 0; width: 120px; height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C 50 3, 110 3, 198 7' stroke='%23B0185A' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;
+  background-size: 100% 100%;
 }

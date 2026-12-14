@@ -81,7 +81,7 @@ export default function LinksPage() {
           </a>
 
           <a 
-            href="https://youtube.com/@ConfessionsOfAnAE" 
+            href="https://www.youtube.com/@yousufimran" 
             target="_blank" 
             rel="noopener noreferrer"
             className="flex items-center justify-between w-full p-4 border border-[#4a4a4a] bg-[#3a3a3a] hover:bg-[#454545] transition-all rounded-lg group"

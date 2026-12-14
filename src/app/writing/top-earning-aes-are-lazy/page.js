@@ -1,23 +1,18 @@
-'use client';
+import ArticleShell from '@/components/ArticleShell';
+import { essays } from '@/content/essays';
+import { essayMetadata } from '@/lib/meta';
 
-import Link from 'next/link';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+export const metadata = essayMetadata(essays, '/writing/top-earning-aes-are-lazy');
 
 export default function ArticlePage() {
   return (
-    <div className="min-h-screen bg-[#323232] text-[#A3A3A3] font-mono text-[13px] md:text-[14px] leading-relaxed selection:bg-[#00ff00] selection:text-black">
-      <div className="max-w-2xl mx-auto px-6 py-12 md:py-24">
-        
-        <Link href="/" className="inline-flex items-center gap-2 mb-16 hover:text-[#E0E0E0] transition-colors uppercase tracking-widest text-[10px]">
-          <ArrowLeft size={12} /> Back to home
-        </Link>
-
+    <ArticleShell>
         <article>
           <header className="mb-16">
-            <h1 className="text-3xl md:text-4xl text-[#E0E0E0] font-serif leading-tight mb-4 lowercase tracking-tight">
+            <h1 className="font-display font-semibold text-[36px] md:text-[48px] leading-[1.08] text-ink mb-5">
               top earning AEs are lazy
             </h1>
-            <div className="flex items-center gap-4 text-[10px] uppercase tracking-[0.2em]">
+            <div className="flex items-center gap-3 text-[14px] font-semibold text-accent">
               <span>Essay</span>
               <span className="opacity-30">•</span>
               <span>2024</span>
@@ -61,21 +56,6 @@ export default function ArticlePage() {
             <p>that's not a coincidence</p>
           </div>
         </article>
-
-        <footer className="mt-24 pt-12 border-t border-[#4a4a4a]">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-8">
-            <div className="text-[10px] uppercase tracking-widest text-[#606060]">
-              © 2026 Yousuf Imran
-            </div>
-            <div className="flex gap-6 uppercase tracking-widest text-[10px]">
-              <Link href="/links" className="hover:text-[var(--color-brand-green)] transition-colors">Links</Link>
-              <a href="https://mangosteen.studio" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--color-brand-green)] transition-colors flex items-center gap-1">
-                Studio <ArrowUpRight size={10} />
-              </a>
-            </div>
-          </div>
-        </footer>
-      </div>
-    </div>
+    </ArticleShell>
   );
 }

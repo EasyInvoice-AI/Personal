@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yousuf site plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working brief from a studio, plain and sure of itself.
+   IDEA: an architect's renovation sheet: the current building, the new elevation, the punch list.
+   PICTURE: the proposed homepage drawn as a live mini site in a browser frame.
+   COLOUR and TYPE: mangosteen rind purple, flesh white, one magenta accent. Newsreader + Inter.
+   LAYOUT: full-width bands, sticky section row, cards only where things are actually separate. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ef,#17101a);--ink:light-dark(#1d1320,#efe8f0);--mut:light-dark(#62566a,#b3a6b8);--rind:light-dark(#3a1d42,#2a1530);--panel:light-dark(#fff,#221826);--line:light-dark(#e3dbe6,#3a2d40);--acc:light-dark(#b0185a,#ff6fa6);--soft:light-dark(#efe6f1,#2a1f2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}.mut{color:var(--mut)}a{color:var(--acc)}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--rind);color:#f6eef7}
+.top .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.top h1{font-size:clamp(34px,4.6vw,52px);margin:8px 0 16px}
+.top p{color:#dccfe0}.kick{font-size:14px;color:#e9b6cd}
+.verdict{border-left:3px solid #ff8fbb;padding:4px 0 4px 16px;margin-top:20px;color:#fff}
+@media(max-width:860px){.top .wrap{grid-template-columns:1fr}}
+/* mock browser */
+.frame{background:#f8f5f0;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;color:#1d1320}
+.bar{display:flex;gap:6px;align-items:center;padding:9px 12px;background:#e9e3ea}
+.bar i{width:9px;height:9px;border-radius:50%;background:#c9bfcb}
+.bar span{margin-left:10px;font-size:11px;color:#6b5f70;background:#fff;border-radius:6px;padding:2px 10px}
+.mk{padding:14px 18px 18px;font-size:11px;line-height:1.4}
+.mk nav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sig{font-family:"Brush Script MT",cursive;font-size:18px}
+.mk nav b{font-weight:500;color:#6b5f70;margin-right:10px}
+.pill{background:#3a1d42;color:#fff;border-radius:99px;padding:3px 10px;font-weight:600}
+.mhero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:center;margin:16px 0}
+.mhero h4{font-family:Newsreader,serif;font-size:clamp(20px,2.6vw,30px);line-height:1;margin:4px 0 8px}
+.mhero h4 em{font-style:normal;color:#3a1d42;text-decoration:underline;text-decoration-color:#b0185a;text-underline-offset:3px}
+.btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.btns span{border:1px solid #3a1d42;border-radius:99px;padding:3px 9px}.btns span:first-child{background:#3a1d42;color:#fff}
+.head{aspect-ratio:4/5;border-radius:14px;background:linear-gradient(160deg,#5b2f66,#2a1530);position:relative;overflow:hidden;box-shadow:6px 6px 0 #b0185a}
+.head svg{position:absolute;inset:0;width:100%;height:100%}
+.now{background:#2a1530;color:#f1e7f3;border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+.now small{color:#e9b6cd}.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.shelf div{background:#fff;border:1px solid #e6dee8;border-radius:8px;padding:7px}.shelf b{display:block;font-family:Newsreader,serif;font-size:12px}
+.stats{display:flex;justify-content:space-between;gap:6px;border-top:1px solid #e6dee8;padding-top:8px;flex-wrap:wrap}
+.stats b{font-family:Newsreader,serif;font-size:15px;display:block}
+@media(max-width:520px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.mk nav b{display:none}}
+.cap{font-size:13px;color:#cdbdd2;margin-top:10px}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <div>
+   <div class="kick">yousufimran.com · modification plan · Dec 7, 2026</div>
+   <h1>From a résumé page to the home of his ideas</h1>
+   <p>The current site reads like a 2025 snapshot: four old essays, no DeadAccount, a dead YouTube handle, and a dark monospace look that fights long reading. Meanwhile Yousuf is putting out something almost every day on LinkedIn and pushing long-form on YouTube.</p>
+   <p class="verdict">The move: rebuild it the way Seth Godin's site works. One clear line about what he stands for, a shelf of what he has shipped, one hub for everything he writes and records, and one repeated ask to subscribe. Keep his voice, swap Seth's cream and rust for a mangosteen palette of his own.</p>
+  </div>
+  <div>
+   <div class="frame" aria-label="Sketch of the proposed homepage">
+    <div class="bar"><i></i><i></i><i></i><span>yousufimran.com</span></div>
+    <div class="mk">
+     <nav><span class="sig">yousuf imran</span><span><b>Writing</b><b>Watch</b><b>Tools</b><b>About</b><b>Speaking</b><span class="pill">Subscribe</span></span></nav>
+     <div class="mhero">
+      <div>
+       <div style="color:#b0185a;font-weight:600">Seller. Founder. AE evangelist.</div>
+       <h4>I build <em>what I know.</em></h4>
+       <div style="color:#5d5263">20 years carrying a quota at Salesforce and Google Cloud. Now building the tools I wished I had, and writing down what I learn.</div>
+       <div class="btns"><span>Read the latest</span><span>Watch the podcast</span></div>
+      </div>
+      <div class="head"><svg viewBox="0 0 100 125" aria-hidden="true"><circle cx="50" cy="48" r="17" fill="#c9a3cf" opacity=".55"/><path d="M18 125c2-30 15-44 32-44s30 14 32 44z" fill="#c9a3cf" opacity=".45"/><text x="50" y="116" text-anchor="middle" font-size="7" fill="#f3e6f5" font-family="Inter">new headshot</text></svg></div>
+     </div>
+     <div class="now"><div><small>Now</small><br><b style="font-family:Newsreader,serif;font-size:14px">DeadAccount is live for AEs</b></div><span class="pill" style="background:#b0185a">Run a free scan</span></div>
+     <div class="shelf"><div><b>DeadAccount</b>Prioritize your book</div><div><b>Territory News</b>Alerts, minus noise</div><div><b>Greenfield</b>Account workflows</div><div><b>CrushQuota</b>Sales prompts</div></div>
+     <div class="stats"><span><b>20 yrs</b>carrying a quota</span><span><b>$100M+</b>closed</span><span><b>13.4k</b>on LinkedIn</span><span><b>4</b>tools shipped</span></div>
+    </div>
+   </div>
+   <div class="cap">Sketch of the proposed homepage. Headline and copy are drafts in his voice.</div>
+  </div>
+ </div>
+</header>
+
+<style>
+.secnav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.secnav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+.secnav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 12px;border-radius:99px}
+.secnav a:hover,.secnav a:focus-visible{background:var(--soft);outline:none}
+@media(max-width:900px){.secnav{position:static}}
+</style>
+<nav class="secnav"><div class="scroll">
+ <a href="#audit">What's broken</a><a href="#persona">His persona</a><a href="#borrow">What to take from Seth</a><a href="#homepage">New homepage</a><a href="#pages">Sitemap</a><a href="#design">Design</a><a href="#engine">Keeping it alive</a><a href="#rollout">Rollout</a><a href="#questions">Open questions</a>
+</div></nav>
+
+<style>
+.audit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin-top:20px}
+.issue{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;margin-bottom:8px}
+.t1{background:#3a1d42;color:#fff}.t2{background:var(--soft);color:var(--ink)}.t3{border:1px solid var(--line);color:var(--mut)}
+.issue ul{margin:0;padding-left:18px}.issue li{margin-bottom:6px}
+</style>
+<section class="band" id="audit"><div class="wrap">
+ <h2>What's broken or stale right now</h2>
+ <p class="mut">Checked live on yousufimran.com, /links, one essay page, his YouTube and LinkedIn today. Tags are written out so nothing relies on colour alone.</p>
+ <div class="audit">
+  <div class="issue"><span class="tag t1">Fix this week</span><h3>Broken links and previews</h3><ul>
+   <li>Every YouTube link points to the old @ConfessionsOfAnAE handle. The channel is now @yousufimran.</li>
+   <li>The /links page share image (Open Graph and X card) points to localhost:3000, so link previews come up blank when someone shares it.</li>
+   <li>/links is still titled "Confessions of an AE" and asks people to join "2k+" readers with a Join button. It's not clear where that list lives.</li></ul></div>
+  <div class="issue"><span class="tag t1">Fix this week</span><h3>The current company is missing</h3><ul>
+   <li>No mention of DeadAccount anywhere, while his LinkedIn headline and title now lead with it (Founder and Chief Account Executive).</li>
+   <li>No Territory News, Greenfield or CrushQuota either, even though his LinkedIn About lists them as free tools he's shipped.</li>
+   <li>Status mismatch to settle first: his LinkedIn launch post says DeadAccount is live with five free accounts, but mangosteen.studio still labels it beta and links to a waitlist.</li></ul></div>
+  <div class="issue"><span class="tag t2">Fix in the redesign</span><h3>Writing looks abandoned</h3><ul>
+   <li>Four essays, newest from 2025. He posts on LinkedIn almost daily, and none of it lands on his own domain.</li>
+   <li>Essay pages have no subscribe box, no next post link, no share, no CTA. A reader finishes and leaves.</li></ul></div>
+  <div class="issue"><span class="tag t2">Fix in the redesign</span><h3>Hard to read, easy to miss</h3><ul>
+   <li>Body copy is monospace, light grey, over a busy dark satellite photo. Fine for a hero, tiring for a 400-word essay.</li>
+   <li>Yousuf has made a video about being colorblind. The new palette should separate things by lightness and labels, never by hue alone.</li></ul></div>
+  <div class="issue"><span class="tag t3">Missing</span><h3>No home for long-form</h3><ul>
+   <li>His Oli Ahad podcast is his top YouTube video by a wide margin (687 views; the next is 86), and he just asked his LinkedIn audience to subscribe on YouTube. The site has no watch or listen section.</li>
+   <li>No speaking or podcast-guest page, right as he's in Dhaka for most of December doing appearances.</li></ul></div>
+  <div class="issue"><span class="tag t3">Missing</span><h3>No owned audience</h3><ul>
+   <li>No newsletter signup on the homepage. Seth's whole site points at one ask: get the daily post by email.</li>
+   <li>The Business Insider feature isn't mentioned, and it's his strongest third-party proof.</li></ul></div>
+ </div>
+</div></section>
+
+<style>
+.persona{background:var(--soft)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px;margin-top:20px}
+.pgrid div{border-top:2px solid var(--ink);padding-top:12px}
+.voice{margin-top:28px;background:var(--panel);border-radius:12px;padding:20px;border:1px solid var(--line)}
+.voice table{width:100%;border-collapse:collapse;font-size:15px}.voice td,.voice th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.voice th{font-size:14px;color:var(--mut);font-weight:500}
+</style>
+<section class="band persona" id="persona"><div class="wrap">
+ <h2>Who he is in public, from his own feed</h2>
+ <p>Read from his LinkedIn profile, his last two weeks of posts and his YouTube channel. The site should sound like the person who wrote those, not like a founder bio.</p>
+ <div class="pgrid">
+  <div><h3>The seller</h3><p>Twenty years carrying a quota, Salesforce then six years at Google Cloud, $100M+ closed. His LinkedIn headline opens with helping AEs prioritize their territories. Everything he builds starts from a pain he lived as a rep.</p></div>
+  <div><h3>The honest founder</h3><p>He writes openly about not knowing if he'll make it, about planning mode as a way to avoid shipping, about uncertainty running his day. Left a near-$1M year at Google to do this.</p></div>
+  <div><h3>The contrarian AE coach</h3><p>Dry, funny takes on sales life: a bigger territory as the real threat to a good rep, top earners being "lazy" because they're picky. Short, quotable, a little cheeky.</p></div>
+  <div><h3>Anti AI slop</h3><p>He's said LinkedIn is full of AI-written posts talking to AI-written comments, and jokes about editing out em dashes. That's the hook for Seth's "written by me, not an AI" footer.</p></div>
+  <div><h3>Faith and roots</h3><p>Friday reflections that pull from the Quran and Arabic proverbs, then tie back to how he treats buyers and early customers. Bangladesh, Dhaka visits, Bangladeshi food. This is part of who he is, not a side note.</p></div>
+  <div><h3>Long-form, on purpose</h3><p>He's betting on YouTube and podcasts across founder life, Bangladesh, AI and GTM. The site should be where those episodes live with notes, not just a social icon.</p></div>
+ </div>
+ <div class="voice">
+  <h3>Voice rules for the site copy</h3>
+  <div class="scroll"><table>
+   <tr><th>Keep</th><th>Avoid</th></tr>
+   <tr><td>Short lines, plain words, first person. Essay titles stay lowercase the way he writes them.</td><td>Founder-bio language: "passionate", "visionary", "leveraging AI to transform".</td></tr>
+   <tr><td>Real numbers he has said publicly: 20 years, Google Cloud, Salesforce, $100M+.</td><td>Numbers that look weak or stale on a homepage (32 YouTube subscribers, unverified reader counts).</td></tr>
+   <tr><td>Admitting what's unsure. It's his best-performing register.</td><td>Em dashes in copy. He's literally joked about them.</td></tr>
+  </table></div>
+ </div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.map{width:100%;border-collapse:collapse;font-size:15px}.map td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}.map td:first-child{font-weight:600;width:42%}
+</style>
+<section class="band" id="borrow"><div class="wrap">
+ <h2>What to take from sethgodin.com, and what to leave</h2>
+ <p>Seth's site works because every section answers one question: how do I get more of this person's thinking? Here's the translation.</p>
+ <div class="two">
+  <div class="col"><h3>Borrow, adapted</h3><table class="map">
+   <tr><td>Hero mission line</td><td>"The work of spreading ideas that matter" becomes Yousuf's own: building what he knows, for AEs.</td></tr>
+   <tr><td>"The new book" feature card</td><td>A "Now" card: the current launch or latest episode. Swapped out as things ship.</td></tr>
+   <tr><td>The library shelf</td><td>Tools he's shipped, each with year and a one-line promise.</td></tr>
+   <tr><td>Read · Watch · Learn hub</td><td>Writing, YouTube, podcast appearances, LinkedIn, all in one grid with honest counts.</td></tr>
+   <tr><td>Stats strip</td><td>Career proof, not audience vanity: 20 years, $100M+, Google Cloud, tools shipped.</td></tr>
+   <tr><td>Speaking block with a rider</td><td>Podcast and stage page with topics, past appearances and a booking link.</td></tr>
+   <tr><td>One repeated subscribe ask</td><td>Same newsletter ask in nav, mid-page and footer.</td></tr>
+   <tr><td>"Not a staffer, not an AI" footer</td><td>Fits his anti-slop stance exactly, if it's true.</td></tr>
+  </table></div>
+  <div class="col"><h3>Leave behind</h3><table class="map">
+   <tr><td>Cream, serif and rust look</td><td>It's Seth's signature. Copying it makes Yousuf look like a fan site. Use mangosteen purple instead.</td></tr>
+   <tr><td>The 16-book grid</td><td>Volume only works when you have it. Four tools in a tight row reads stronger than a padded grid.</td></tr>
+   <tr><td>Courses section</td><td>He has no courses. Free tools and the free AI skill do this job for now.</td></tr>
+   <tr><td>Big audience stats</td><td>Seth leads with 1M readers. Yousuf's audience numbers are still growing; lead with career proof.</td></tr>
+   <tr><td>Daily blog promise</td><td>Don't promise daily on the site. Promise weekly and beat it.</td></tr>
+  </table></div>
+ </div>
+</div></section>
+
+<style>
+.hp{background:var(--soft)}
+.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.steps h3{font-size:20px}.steps .why{font-size:14px;color:var(--mut)}
+.copy{font-family:Newsreader,serif;font-size:18px;line-height:1.4;border-left:2px solid var(--acc);padding-left:12px;margin:6px 0 10px}
+@media(max-width:700px){.steps li{grid-template-columns:1fr;gap:6px}}
+</style>
+<section class="band hp" id="homepage"><div class="wrap">
+ <h2>The new homepage, section by section</h2>
+ <p>In page order, with draft copy in his voice. Copy is a starting point for Yousuf to rewrite; nothing here goes live in words he wouldn't say.</p>
+ <ol class="steps">
+  <li><div><h3>Nav</h3><span class="why">Replaces About / Writing / Studio / Advising</span></div><div><p>Writing · Watch and listen · Tools · About · Speaking, and a filled Subscribe button on the right. Keep his handwritten "yousuf imran" signature as the logo; it's the one piece of the current site with real personality.</p></div></li>
+  <li><div><h3>Hero</h3><span class="why">Seth: mission line, photo, two buttons</span></div><div><div class="copy">I build what I know.</div><p>Keep the headline, it's already his. Subline: "20 years carrying a quota at Salesforce and Google Cloud. Now building the tools I wished I had, and writing down what I learn." Buttons: Read the latest, Watch the podcast. A new real photo in a framed card, not the sketch filter.</p></div></li>
+  <li><div><h3>Now card</h3><span class="why">Seth: the new book</span></div><div><p>One dark full-width card for whatever is newest. Today that's DeadAccount ("run a free scan on your real patch") once the live vs waitlist status is confirmed. After the Dhaka trip it can be the next long-form episode.</p></div></li>
+  <li><div><h3>The shelf</h3><span class="why">Seth: the library</span></div><div><div class="copy">Things I've shipped for AEs</div><p>DeadAccount (account prioritization), Territory News (a free Google Alerts alternative for AEs), Greenfield (prospecting, expansion, executive briefing and point of view workflows), CrushQuota (sales prompts). Year, one line, link. Footer line: "Built at Mangosteen Studio."</p></div></li>
+  <li><div><h3>Read · watch · listen</h3><span class="why">Seth: Read · Watch · Learn</span></div><div><p>Five tiles: Writing (essays and notes), YouTube (long-form and launch videos), Podcast appearances (starting with Oli Ahad, plus December's Dhaka shows), LinkedIn (13.4k followers), and X and TikTok as one small tile. Under it, the three newest pieces of any type.</p></div></li>
+  <li><div><h3>Proof strip</h3><span class="why">Seth: stats row</span></div><div><p>20 years carrying a quota · $100M+ closed · 6 years at Google Cloud · 4 tools shipped · "As featured in Business Insider" with a link to the story.</p></div></li>
+  <li><div><h3>About</h3><span class="why">Seth: story in two paragraphs</span></div><div><p>Tighten the current About (it's good) and add what's changed: leaving Google in April 2026, the Business Insider story, Mangosteen's team in Dhaka, and a line on where he's from. Cut "journal of how it's going" unless the journal actually ships.</p></div></li>
+  <li><div><h3>Speaking and podcasts</h3><span class="why">Seth: speaking + rider</span></div><div><p>Topics he already talks about: life as an AE, leaving big tech comp to build, AI in Bangladesh, GTM in the AI era. A booking button that uses his existing LinkedIn appointment link or a simple form. Advising and AE coaching move here as a short "I also take a few advisory clients" line instead of owning a nav slot.</p></div></li>
+  <li><div><h3>Subscribe</h3><span class="why">Seth: one idea in your inbox</span></div><div><div class="copy">One honest note a week from the founder seat.</div><p>Email field and button. The promise should match what he'll actually send.</p></div></li>
+  <li><div><h3>Footer</h3><span class="why">Seth: authenticity line</span></div><div><p>"Everything here is written by Yousuf. Not a staffer, not an AI." Only if it's true. If Hasib's team ports LinkedIn posts over, they're still Yousuf's words, so it holds.</p></div></li>
+ </ol>
+</div></section>
+
+<style>
+.tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:20px}
+.page{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.page code{font-size:14px;color:var(--acc);font-weight:600}.page p{font-size:15px;margin:6px 0 0}
+</style>
+<section class="band" id="pages"><div class="wrap">
+ <h2>Sitemap</h2>
+ <p>Six pages plus the links page. Each essay and episode gets its own URL so it can be shared and found in search.</p>
+ <div class="tree">
+  <div class="page"><code>/</code><p>Homepage as above.</p></div>
+  <div class="page"><code>/writing</code><p>Essays and short notes, filterable: sales, founder life, faith and life, Bangladesh. Each post ends with subscribe and next post.</p></div>
+  <div class="page"><code>/watch</code><p>YouTube long-form and podcast appearances, each with a short summary and key moments.</p></div>
+  <div class="page"><code>/tools</code><p>The shelf, longer: what each tool does, who it's for, free or paid, link out.</p></div>
+  <div class="page"><code>/about</code><p>Full story, photo, press (Business Insider), contact.</p></div>
+  <div class="page"><code>/speaking</code><p>Topics, past shows, a one-page rider (format, timing, what he needs), booking.</p></div>
+  <div class="page"><code>/links</code><p>Keep for social bios. Rename from "Confessions of an AE", fix handles and share image.</p></div>
+ </div>
+</div></section>
+
+<style>
+.design{background:var(--rind);color:#f2e9f4}
+.design p{color:#dccfe0}.design h2{color:#fff}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:20px 0}
+.sw div{border-radius:10px;padding:56px 12px 10px;font-size:14px;border:1px solid rgba(255,255,255,.15)}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.dl h3{color:#fff}
+</style>
+<section class="band design" id="design"><div class="wrap">
+ <h2>Design direction</h2>
+ <p>Light, editorial, readable like Seth's, but with colours from the brand he's building. Built so a colorblind founder can check every screen himself.</p>
+ <div class="sw">
+  <div style="background:#f7f4ef;color:#1d1320">Flesh white<br>#F7F4EF · page</div>
+  <div style="background:#3a1d42;color:#fff">Rind purple<br>#3A1D42 · ink, buttons</div>
+  <div style="background:#b0185a;color:#fff">Magenta<br>#B0185A · one accent</div>
+  <div style="background:#1d1320;color:#fff">Near black<br>#1D1320 · body text</div>
+ </div>
+ <div class="dl">
+  <div><h3>Type</h3><p>A sturdy serif for headlines (Newsreader or Fraunces) and a clean sans for body (Inter). Drop monospace for body text; keep it only for small metadata if he likes the feel.</p></div>
+  <div><h3>Colorblind-safe</h3><p>Purple and magenta differ strongly in lightness, so they still separate in greyscale. Links get underlines, status gets words. Run the pages through a deuteranopia simulator before launch.</p></div>
+  <div><h3>Photos</h3><p>Shoot a fresh set while he's in Dhaka this month: a framed portrait for the hero, a candid with the team, one at a podcast mic for the speaking page.</p></div>
+  <div><h3>Keep from today</h3><p>The handwritten signature logo and the "I build what I know" line. Retire the satellite background and the A.E. Evangelist badge styling.</p></div>
+ </div>
+</div></section>
+
+<style>
+.eng{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:20px}
+.eng div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.eng b{display:block;font-size:14px;color:var(--acc);margin-bottom:4px}
+</style>
+<section class="band" id="engine"><div class="wrap">
+ <h2>Keeping it alive</h2>
+ <p>Seth's site works because there's always something new. Yousuf already produces the raw material; it just needs a route onto his domain.</p>
+ <div class="eng">
+  <div><b>Weekly</b><h3>LinkedIn to notes</h3><p>His best 2 or 3 LinkedIn posts each week go up as short notes on /writing, unedited apart from formatting. Same words, now owned and searchable.</p></div>
+  <div><b>Every episode</b><h3>Video to page</h3><p>Each long-form YouTube video or podcast appearance gets a /watch page: embed, 5-line summary, key moments, related tool.</p></div>
+  <div><b>Monthly</b><h3>One real essay</h3><p>One longer piece a month in the style of "top earning AEs are lazy". This is what the newsletter is built around.</p></div>
+  <div><b>Every launch</b><h3>Swap the Now card</h3><p>New tool or big episode replaces the Now card the same day it goes out on LinkedIn.</p></div>
+ </div>
+</div></section>
+
+<style>
+.rollout{background:var(--soft)}
+.phase{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.phase:last-child{border:0}.phase ul{margin:0;padding-left:18px}.phase li{margin-bottom:4px}
+.when{font-family:Newsreader,serif;font-size:22px;font-weight:600}
+@media(max-width:600px){.phase{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="band rollout" id="rollout"><div class="wrap">
+ <h2>Rollout</h2>
+ <div class="phase"><div class="when">This week</div><ul><li>Swap every YouTube link to @yousufimran.</li><li>Fix the localhost:3000 share images on /links (and check the homepage avatar and OG tags too).</li><li>Add DeadAccount and the free tools to the Studio section, once the live vs waitlist status is agreed.</li><li>Rename /links and fix the Join button target.</li></ul></div>
+ <div class="phase"><div class="when">Week 2</div><ul><li>Yousuf approves the hero line, Now card and voice rules.</li><li>Photo shoot in Dhaka.</li><li>Build the new homepage on the current stack.</li></ul></div>
+ <div class="phase"><div class="when">Week 3</div><ul><li>/writing, /watch, /tools, /speaking pages.</li><li>Port 10 to 15 recent LinkedIn posts as notes and the Oli Ahad episode as the first /watch page.</li><li>Newsletter signup live everywhere.</li></ul></div>
+ <div class="phase"><div class="when">Ongoing</div><ul><li>The weekly and per-episode routine above.</li><li>Check monthly: newsletter signups, top pages, clicks out to each tool.</li></ul></div>
+</div></section>
+
+<style>
+.qs{display:grid;gap:10px;margin-top:20px}
+.qs div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.qs b{display:block;margin-bottom:2px}
+</style>
+<section class="band" id="questions"><div class="wrap">
+ <h2>Open questions before build</h2>
+ <div class="qs">
+  <div><b>Is DeadAccount live or still waitlist?</b>LinkedIn says launched with five free accounts; mangosteen.studio says beta. The site needs one answer.</div>
+  <div><b>Where does the "2k+ readers" list live, and is it real?</b>Decides whether we connect an existing newsletter or start one (Beehiiv, Substack, Kit).</div>
+  <div><b>Who builds it, on what?</b>The localhost:3000 leftovers suggest a local build that went live with dev settings still in it. Need repo access or the developer's name.</div>
+  <div><b>Do the Friday faith reflections go on the site?</b>They're some of his most personal posts. Could live under a "faith and life" tag, or stay LinkedIn-only. His call.</div>
+  <div><b>Keep advising in the nav?</b>The plan moves it under Speaking. If advising is still a revenue goal, it stays visible.</div>
+  <div><b>Personal X handle?</b>Site links to @mangosteenceo. Fine if that's his personal account, worth confirming.</div>
+ </div>
+ <p class="mut" style="margin-top:24px;font-size:14px">Sources: yousufimran.com and /links, sethgodin.com, youtube.com/@yousufimran, linkedin.com/in/yousufimran, mangosteen.studio. All checked Dec 7, 2026.</p>
+</div></section>
+
+</body>
+</html>
