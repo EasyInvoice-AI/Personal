@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Target, Clock, Mic, Captions, ArrowUpRight, DoorOpen, MapPin, Bot } from 'lucide-react';
-import { nowCard, proofStats, linkedinFollowers, authorshipLine, xUrl, toolUrls, links } from '@/content/home';
+import ScrollRow from '@/components/ScrollRow';
+import { Target, Clock, Mic, Captions, ArrowUpRight, DoorOpen, MapPin, Bot, PenLine, Youtube, Headphones, Linkedin } from 'lucide-react';
+import { nowCard, proofStats, linkedinFollowers, authorshipLine, xUrl, toolUrls, links, pressCoverage } from '@/content/home';
 
 const btn = 'inline-block rounded-[10px] px-6 py-3.5 font-semibold no-underline';
 const btnPrimary = `${btn} btn-glow`;
@@ -34,7 +35,7 @@ const appGroups = [
   { title: 'Our mobile studio', cols: 'md:grid-cols-3', apps: [
     { name: 'Bitcoin Canvas', href: toolUrls.bitcoinCanvas, stores: [['App Store', toolUrls.bitcoinCanvasIos], ['Google Play', toolUrls.bitcoinCanvasAndroid]], tag: 'Free on iPhone and Android', logo: '/assets/redesign/logos/bitcoincanvas.webp', tint: '#EDEAF5',
       blurb: 'What moved Bitcoin today, and why, explained by an AI guide named Penny.' },
-    { name: 'Rescript Journal', href: toolUrls.rescriptJournal, stores: [['App Store', toolUrls.rescriptIos], ['Google Play', toolUrls.rescriptAndroid]], tag: 'Web and mobile', logo: '/assets/redesign/logos/rescript.webp', tile: true, tint: '#F4EEEA',
+    { name: 'Rescript Journal', href: toolUrls.rescriptJournal, stores: [['App Store', toolUrls.rescriptIos], ['Google Play', toolUrls.rescriptAndroid]], tag: 'Web and mobile', logo: '/assets/redesign/logos/rescript-cream.webp', tile: '#1C1A1F', tint: '#F4EEEA',
       blurb: 'A private journal for unsent letters, for breakups, grief and the goodbyes you never got to say.' },
     { name: 'Teleprompter', href: toolUrls.teleprompter, stores: [['App Store', toolUrls.teleprompter]], tag: 'Free on iPhone', logo: '/assets/redesign/teleprompter-icon.webp', tint: '#FBF4DE',
       blurb: 'An iPhone camera with your script scrolling right next to the lens, so you read while looking into the camera.' },
@@ -42,10 +43,10 @@ const appGroups = [
 ];
 
 const channels = [
-  { id: 'writing', href: '/writing', tag: 'Essays and notes', name: 'Writing', blurb: 'What 20 years of quota taught me, one post at a time.', cta: 'Read →' },
-  { href: links.youtube, tag: 'Long-form video', name: 'YouTube', blurb: 'Founder life, Bangladesh, AI and GTM, plus every launch.', cta: 'Watch →' },
-  { href: links.oliAhadEpisode, tag: 'Guest appearances', name: 'Podcasts', blurb: 'Long conversations on AI, selling and building from Dhaka.', cta: 'Listen →' },
-  { href: links.linkedin, tag: linkedinFollowers, name: 'LinkedIn', blurb: 'Daily takes on AE life. Written by me, not an AI.', cta: 'Follow →' },
+  { id: 'writing', href: '/writing', tag: 'Essays and notes', icon: PenLine, name: 'Writing', blurb: 'What 20 years of quota taught me, one post at a time.', cta: 'Read →' },
+  { href: links.youtube, tag: 'Long-form video', icon: Youtube, name: 'YouTube', blurb: 'Founder life, Bangladesh, AI and GTM, plus every launch.', cta: 'Watch →' },
+  { href: links.oliAhadEpisode, tag: 'Guest appearances', icon: Headphones, name: 'Podcasts', blurb: 'Long conversations on AI, selling and building from Dhaka.', cta: 'Listen →' },
+  { href: links.linkedin, tag: linkedinFollowers, icon: Linkedin, name: 'LinkedIn', blurb: 'Daily takes on AE life. Written by me, not an AI.', cta: 'Follow →' },
 ];
 
 const topics = [
@@ -103,9 +104,9 @@ export default function Home() {
           <div className="w-full md:flex-1 min-w-0">
             <p className="text-[15px] font-semibold text-accent mb-[18px]">Seller. Founder. AE evangelist.</p>
             <h1 className="font-display font-bold text-[44px] md:text-[52px] lg:text-[68px] leading-[1.04] tracking-[-0.015em] text-ink">I build what I know.</h1>
-            <p className="text-[17px] lg:text-[19px] text-muted mt-5 lg:mt-6 max-w-[520px]">20 years carrying a quota at Salesforce and Google Cloud. Now building the tools I wished I had, and writing down what I learn from the founder seat.</p>
+            <p className="text-[17px] lg:text-[19px] text-muted mt-5 lg:mt-6 max-w-[520px]">20 years carrying a quota at <mark className="mark">Salesforce</mark> and <mark className="mark">Google Cloud</mark>. Now building the tools I wished I had, and writing down what I learn from the founder seat.</p>
             <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-3 mt-8 text-center">
-              <a href="/writing" className={btnPrimary}>Read the latest</a>
+              <Link href="/writing" className={btnPrimary}>Read the latest</Link>
               <a href={links.oliAhadEpisode} {...newTab(links.oliAhadEpisode)} className={btnOutline}>Watch the podcast</a>
             </div>
             <a href="#press" className="mt-7 inline-flex flex-wrap items-center gap-x-2 gap-y-2 text-[14px] text-muted underline underline-offset-4 decoration-muted hover:decoration-ink">
@@ -130,6 +131,9 @@ export default function Home() {
             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-2 w-[min(344px,66%)] md:w-[min(344px,78%)] aspect-[344/430] rounded-[22px] bg-ink shadow-[14px_14px_0_var(--color-accent)] overflow-hidden">
               <Image src="/assets/redesign/yousuf-podcast.webp" alt="Yousuf Imran speaking on a podcast" fill priority sizes="344px" className="object-cover" />
             </div>
+            {/* Titles confirmed by Naimur, 2026-12-14. */}
+            <div className="absolute bg-panel border border-line rounded-lg px-2.5 py-1.5 text-[11px] leading-tight shadow-[0_8px_20px_-10px_color-mix(in_srgb,var(--color-ink)_35%,transparent)] left-[6%] top-[9%]"><span className="text-muted">CEO and Chief Account Executive</span><br /><b className="text-ink">DeadAccount</b></div>
+            <div className="absolute bg-panel border border-line rounded-lg px-2.5 py-1.5 text-[11px] leading-tight shadow-[0_8px_20px_-10px_color-mix(in_srgb,var(--color-ink)_35%,transparent)] right-[5%] bottom-[10%]"><span className="text-muted">Founder</span><br /><b className="text-ink">Mangosteen Studio</b></div>
           </div>
         </section>
 
@@ -186,6 +190,18 @@ export default function Home() {
               <span className={`${btnPrimary} self-start mt-2`}>Read the story</span>
             </div>
           </a>
+          <ScrollRow label="articles" title={<h3 className="font-display text-[24px] font-semibold text-ink">Also covered by</h3>}>
+            {pressCoverage.map((c) => (
+              <a key={c.url} href={c.url} {...newTab(c.url)} className={`${cardLink} flex-none w-[300px] md:w-[340px] snap-start bg-panel border border-line rounded-[18px] p-6 flex flex-col gap-3 hover:border-ink/30`}>
+                <span className="flex items-center justify-between gap-3">
+                  <span className="font-display font-bold text-[20px] tracking-[-0.01em] text-ink">{c.outlet}</span>
+                  <span className="text-[12px] font-semibold text-muted bg-soft rounded-full px-2.5 py-0.5">{c.region}</span>
+                </span>
+                <p lang={c.lang} className="text-[16px] leading-[1.45] text-body line-clamp-3">{c.headline}</p>
+                <span className="mt-auto flex items-center justify-between text-[13px] text-muted">{c.date}<ArrowUpRight size={16} className="text-ink" aria-hidden="true" /></span>
+              </a>
+            ))}
+          </ScrollRow>
           <div className="mt-5 bg-soft rounded-[20px] px-7 py-6 flex flex-wrap gap-4 items-center justify-between">
             <p className="text-[16px] text-body max-w-[640px]">Writing about AEs, leaving big tech, or AI and startups in Bangladesh? Yousuf is happy to talk.</p>
             <a href={links.booking} {...newTab(links.booking)} className={`${btnOutline} px-[22px] py-3`}>Press inquiries</a>
@@ -216,14 +232,14 @@ export default function Home() {
                 {g.apps.map((t) => (
                   // The title link stretches over the whole card; store buttons sit above it.
                   <div key={t.name} style={{ backgroundColor: t.tint }} className="relative border border-transparent rounded-[20px] p-[26px] flex flex-col gap-2.5 hover:border-ink">
-                    <Image src={t.logo} alt="" width={44} height={44} className={`rounded-xl ${t.tile ? 'bg-white p-1.5 ring-1 ring-black/5' : ''}`} />
+                    <Image src={t.logo} alt="" width={44} height={44} style={typeof t.tile === 'string' ? { background: t.tile } : undefined} className={`rounded-xl ${t.tile ? 'ring-1 ring-black/5' : ''} ${t.tile === true ? 'bg-white p-1.5' : ''}`} />
                     <span className={kicker}>{t.tag}</span>
                     <h4 className="font-display text-[22px] font-semibold text-ink"><a href={t.href} {...newTab(t.href)} className="no-underline text-inherit after:absolute after:inset-0 after:rounded-[20px]">{t.name}</a></h4>
                     <p className="text-[15px] text-muted">{t.blurb}</p>
                     {t.stores ? (
                       <div className="mt-auto pt-1 flex flex-wrap gap-2 relative z-10">
                         {t.stores.map(([label, url]) => (
-                          <a key={label} href={url} {...newTab(url)} aria-label={`${t.name} on ${label}`} title={label} className="no-underline btn-glow inline-flex items-center justify-center w-9 h-9 rounded-[10px]"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d={storeIcon[label]} /></svg></a>
+                          <a key={label} href={url} {...newTab(url)} aria-label={`${t.name} on ${label}`} title={label} className="no-underline border border-ink/70 text-ink inline-flex items-center justify-center w-9 h-9 rounded-[10px] hover:border-ink hover:bg-ink/5"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d={storeIcon[label]} /></svg></a>
                         ))}
                       </div>
                     ) : (
@@ -244,6 +260,7 @@ export default function Home() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-9">
               {channels.map((c) => (
                 <a key={c.name} id={c.id} href={c.href} {...newTab(c.href)} className={`${cardLink} bg-panel rounded-[18px] p-6 flex flex-col gap-2 scroll-mt-6`}>
+                  <span className="w-11 h-11 rounded-xl bg-ink text-page flex items-center justify-center mb-2" aria-hidden="true"><c.icon size={20} strokeWidth={1.75} /></span>
                   <span className={kicker}>{c.tag}</span>
                   <h3 className="font-display text-[22px] font-semibold text-ink">{c.name}</h3>
                   <p className="text-[14px] text-muted">{c.blurb}</p>
@@ -267,7 +284,7 @@ export default function Home() {
                   <span className="inline-flex items-center gap-1.5 text-[13px] text-muted mt-auto">Nov 2026 ·<Mic size={14} strokeWidth={2} aria-hidden="true" /><span className="sr-only">Audio:</span>Bangla, English ·<Captions size={14} strokeWidth={2} aria-hidden="true" /><span className="sr-only">Subtitles:</span>English</span>
                 </div>
               </a>
-              <a href="/writing" className={`${cardLink} bg-panel rounded-[18px] overflow-hidden flex flex-col`}>
+              <Link href="/writing/the-more-i-fail-as-a-founder-the-more-i-realize-how" className={`${cardLink} bg-panel rounded-[18px] overflow-hidden flex flex-col`}>
                 <div className="aspect-video flex-none relative bg-ink overflow-hidden" aria-hidden="true"><Image src="/assets/redesign/latest-note.webp" alt="" fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover" /></div>
                 <div className="px-[22px] pt-5 pb-6 flex flex-col gap-2.5 flex-1">
                 <span className={kicker}>Note · founder life</span>
@@ -275,7 +292,7 @@ export default function Home() {
                 <p className="text-[15px] text-muted">On planning mode, uncertainty and shipping before you feel ready.</p>
                 <span className="inline-flex items-center gap-1.5 text-[13px] text-muted mt-auto">Dec 2026 ·<Clock size={14} strokeWidth={2} aria-hidden="true" />2 min<span className="sr-only"> read</span></span>
                 </div>
-              </a>
+              </Link>
               <Link href="/writing/top-earning-aes-are-lazy" className={`${cardLink} bg-panel rounded-[18px] overflow-hidden flex flex-col`}>
                 <div className="aspect-video flex-none relative bg-ink overflow-hidden" aria-hidden="true"><Image src="/assets/redesign/latest-essay.webp" alt="" fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover object-bottom" /></div>
                 <div className="px-[22px] pt-5 pb-6 flex flex-col gap-2.5 flex-1">
@@ -302,8 +319,8 @@ export default function Home() {
         </section>
 
         {/* ABOUT */}
-        <section id="about" className={`${section} pb-20 grid md:grid-cols-[5fr_6fr] gap-8 md:gap-12 items-center`}>
-          <figure className="min-w-0">
+        <section id="about" className={`${section} pb-20 grid lg:grid-cols-[5fr_6fr] gap-8 lg:gap-14 items-center`}>
+          <figure className="min-w-0 w-full max-w-[560px] lg:max-w-none">
             <div className="relative w-full aspect-[4/3] rounded-[16px] overflow-hidden">
               <Image src="/assets/redesign/dhaka-team-warm.webp" alt="The Mangosteen Studio team working together in Dhaka" fill sizes="(max-width: 768px) 100vw, 560px" className="object-cover object-[20%_80%]" />
             </div>

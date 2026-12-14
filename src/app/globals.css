@@ -19,6 +19,7 @@
   --color-soft: #EFE6F1;
   --color-panel: #FFFFFF;
   /* Primary button look, from the podcast thumbnail: night indigo with a violet glow */
+  --color-charcoal: #1C1A1F; /* neutral for store buttons */
   --color-night: #0F0C24;
   --color-night-2: #241B52;
   --color-glow: #6B4CE0;
@@ -89,3 +90,31 @@ body {
   background: color-mix(in srgb, var(--color-glow) 5%, transparent);
 }
 .btn-glow-outline:hover { background: color-mix(in srgb, var(--color-glow) 12%, transparent); }
+
+/* Marker highlight under key words: a hand-drawn magenta brush stroke */
+.mark {
+  position: relative;
+  color: var(--color-ink);
+  font-weight: 600;
+  background: none;
+  white-space: nowrap;
+}
+.mark::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -0.18em;
+  height: 0.42em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C 50 3, 110 3, 198 7' stroke='%23B0185A' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+
+/* Writing pages: brush stroke under each piece's header */
+.article header { position: relative; padding-bottom: 2rem; margin-bottom: 2.5rem !important; }
+.article header::after {
+  content: ""; position: absolute; left: 0; bottom: 0; width: 120px; height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C 50 3, 110 3, 198 7' stroke='%23B0185A' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;
+  background-size: 100% 100%;
+}
