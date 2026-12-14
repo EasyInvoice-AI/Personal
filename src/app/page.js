@@ -53,6 +53,22 @@ const footerCols = [
   { head: 'Follow', items: [['LinkedIn', links.linkedin], ['YouTube', links.youtube], ['X', xUrl], ['TikTok', links.tiktok]] },
 ];
 
+// Wave lines from deadaccount.ai's stat plates (WavesBg), static.
+function DaWaves({ className = '' }) {
+  return (
+    <svg viewBox="0 0 1600 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className={`absolute inset-0 w-full h-full pointer-events-none text-da-cream opacity-10 ${className}`}>
+      <g fill="none" stroke="currentColor">
+        <path strokeWidth="1.2" d="M0 60 Q40 30,80 60 T160 60 T240 60 T320 60 T400 60 T480 60 T560 60 T640 60 T720 60 T800 60 T880 60 T960 60 T1040 60 T1120 60 T1200 60 T1280 60 T1360 60 T1440 60 T1520 60 T1600 60" />
+        <path strokeWidth="0.7" d="M0 90 Q50 65,100 90 T200 90 T300 90 T400 90 T500 90 T600 90 T700 90 T800 90 T900 90 T1000 90 T1100 90 T1200 90 T1300 90 T1400 90 T1500 90 T1600 90" />
+        <path strokeWidth="0.4" d="M0 120 Q30 105,60 120 T120 120 T180 120 T240 120 T300 120 T360 120 T420 120 T480 120 T540 120 T600 120 T660 120 T720 120 T780 120 T840 120 T900 120 T960 120 T1020 120 T1080 120 T1140 120 T1200 120 T1260 120 T1320 120 T1380 120 T1440 120 T1500 120 T1560 120 T1620 120" />
+      </g>
+    </svg>
+  );
+}
+
+const daKicker = 'font-da-mono text-[12px] uppercase tracking-[0.2em] text-da-brass-light';
+const daBtn = 'inline-block text-center bg-da-cream text-da-forest font-da-mono text-[13px] uppercase tracking-[0.14em] px-6 py-4 no-underline hover:bg-white';
+
 function Signature({ as: Tag = 'span', className = '' }) {
   return <Tag className={`font-[family-name:var(--font-script)] lowercase text-ink leading-none ${className}`}>yousuf imran</Tag>;
 }
@@ -62,25 +78,25 @@ export default function Home() {
     <div className="home bg-page text-body font-sans text-[16px] leading-[1.55] subpixel-antialiased">
       {/* NAV */}
       <div className="border-b border-line">
-        <nav aria-label="Main" className={`${section} py-[18px] flex flex-wrap items-center justify-between gap-4`}>
-          <a href="#top" className="no-underline" aria-label="Yousuf Imran, home"><Signature className="text-[40px]" /></a>
-          <div className="flex flex-wrap items-center gap-x-7 gap-y-3 text-[15px]">
+        <nav aria-label="Main" className={`${section} pt-3.5 lg:py-[18px] grid grid-cols-[1fr_auto] lg:flex items-center gap-x-7`}>
+          <a href="#top" className="no-underline lg:mr-auto" aria-label="Yousuf Imran, home"><Signature className="text-[32px] md:text-[40px]" /></a>
+          <div className="col-span-2 row-start-2 lg:order-none -mx-4 px-4 md:mx-0 md:px-0 overflow-x-auto [scrollbar-width:none] flex items-center gap-x-6 lg:gap-x-7 whitespace-nowrap text-[15px] py-3 lg:py-0">
             {[['Writing', '#writing'], ['Watch and listen', '#watch'], ['Tools', '#tools'], ['About', '#about'], ['Press', '#press'], ['Speaking', '#speaking']].map(([label, href]) => (
               <a key={href} href={href} className="text-body no-underline hover:text-ink">{label}</a>
             ))}
-            <a href="#subscribe" className="bg-ink text-white rounded-full px-5 py-[11px] font-semibold no-underline hover:bg-body">Subscribe</a>
           </div>
+          <a href="#subscribe" className="bg-ink text-white rounded-full px-5 py-2.5 lg:py-[11px] text-[15px] font-semibold no-underline hover:bg-body">Subscribe</a>
         </nav>
       </div>
 
       <main>
         {/* HERO */}
-        <section id="top" className={`${section} pt-12 md:pt-[72px] pb-20 flex flex-wrap gap-14 items-center`}>
-          <div className="flex-[1_1_460px] min-w-0">
+        <section id="top" className={`${section} pt-10 md:pt-16 lg:pt-[72px] pb-16 lg:pb-20 flex flex-col md:flex-row gap-10 lg:gap-14 items-center`}>
+          <div className="w-full md:flex-1 min-w-0">
             <p className="text-[15px] font-semibold text-accent mb-[18px]">Seller. Founder. AE evangelist.</p>
-            <h1 className="font-display font-bold text-[48px] md:text-[68px] leading-[1.04] tracking-[-0.03em] text-ink">I build what I know.</h1>
-            <p className="text-[19px] text-muted mt-6 max-w-[520px]">20 years carrying a quota at Salesforce and Google Cloud. Now building the tools I wished I had, and writing down what I learn from the founder seat.</p>
-            <div className="flex flex-wrap gap-3 mt-8">
+            <h1 className="font-display font-bold text-[44px] md:text-[52px] lg:text-[68px] leading-[1.04] tracking-[-0.03em] text-ink">I build what I know.</h1>
+            <p className="text-[17px] lg:text-[19px] text-muted mt-5 lg:mt-6 max-w-[520px]">20 years carrying a quota at Salesforce and Google Cloud. Now building the tools I wished I had, and writing down what I learn from the founder seat.</p>
+            <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-3 mt-8 text-center">
               <a href="#writing" className={btnPrimary}>Read the latest</a>
               <a href={links.oliAhadEpisode} {...newTab(links.oliAhadEpisode)} className={btnOutline}>Watch the podcast</a>
             </div>
@@ -91,7 +107,7 @@ export default function Home() {
             </a>
           </div>
 
-          <div className="flex-[1_1_460px] min-w-0 relative h-[480px] md:h-[560px]">
+          <div className="w-full md:flex-1 min-w-0 relative h-[360px] md:h-[460px] lg:h-[560px]">
             {/* Map of a territory: filled dots are live accounts, crossed dots are dead ones */}
             <svg viewBox="0 0 560 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="absolute inset-0 w-full h-full rounded-[28px] bg-soft">
               <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="var(--color-line)" /></pattern></defs>
@@ -104,7 +120,7 @@ export default function Home() {
               <g fill="var(--color-panel)" stroke="var(--color-muted)" strokeWidth="2"><circle cx="110" cy="250" r="9" /><circle cx="430" cy="60" r="9" /><circle cx="90" cy="510" r="9" /></g>
               <g stroke="var(--color-muted)" strokeWidth="2"><path d="M104 244l12 12M116 244l-12 12" /><path d="M424 54l12 12M436 54l-12 12" /><path d="M84 504l12 12M96 504l-12 12" /></g>
             </svg>
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-2 w-[min(344px,78%)] aspect-[344/430] rounded-[22px] bg-ink shadow-[14px_14px_0_var(--color-accent)] overflow-hidden">
+            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-2 w-[min(344px,66%)] md:w-[min(344px,78%)] aspect-[344/430] rounded-[22px] bg-ink shadow-[14px_14px_0_var(--color-accent)] overflow-hidden">
               <Image src="/assets/redesign/yousuf-podcast.webp" alt="Yousuf Imran speaking on a podcast" fill priority sizes="344px" className="object-cover" />
             </div>
           </div>
@@ -112,18 +128,15 @@ export default function Home() {
 
         {/* NOW */}
         <section className={section} aria-labelledby="now-title">
-          <div className="bg-da-forest text-da-cream rounded-[28px] p-8 md:p-12 flex flex-wrap gap-10 items-center justify-between">
-            <div className="flex-[1_1_480px] min-w-0">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-5">
-                <Image src="/assets/redesign/deadaccount-logo-cream.png" alt="DeadAccount" width={641} height={96} className="h-8 md:h-9 w-auto" />
-                <span className="text-[13px] font-semibold uppercase tracking-[0.12em] text-da-brass-light border-l border-da-on-forest/40 pl-4">Now</span>
-              </div>
-              <h2 id="now-title" className="font-display font-semibold text-[34px] md:text-[46px] leading-[1.05]">{nowCard.title}</h2>
-              <p className="text-[18px] text-da-on-forest mt-3.5 max-w-[560px]">Every territory I ever worked had dead accounts hiding in it. DeadAccount researches your whole book and sends a ranked game plan every Monday, with the reason behind each move.</p>
-            </div>
-            <div className="flex flex-col gap-3 items-start">
-              <a href={nowCard.ctaHref} className="bg-da-cream text-da-forest rounded-full px-[26px] py-[15px] font-semibold underline underline-offset-4 hover:bg-white">{nowCard.ctaLabel}</a>
-              <span className="text-[14px] text-da-on-forest">{nowCard.note}</span>
+          <div className="da-plate relative overflow-hidden text-da-cream rounded-[6px] px-6 py-12 md:px-12 md:py-16 flex flex-col items-center text-center">
+            <DaWaves />
+            <div className="relative flex flex-col items-center">
+              <Image src="/assets/redesign/deadaccount-logo-cream.png" alt="DeadAccount" width={641} height={96} className="h-8 md:h-10 w-auto" />
+              <p className={`${daKicker} mt-6`}>What I&apos;m building now</p>
+              <h2 id="now-title" className="font-da-display italic font-normal text-[34px] md:text-[48px] leading-[1.15] mt-3">{nowCard.title}</h2>
+              <p className="font-da-sans text-[16px] md:text-[17px] leading-[1.6] text-da-cream/75 mt-4 max-w-[560px]">Every territory I ever worked had dead accounts hiding in it. DeadAccount researches your whole book and sends a ranked game plan every Monday, with the reason behind each move.</p>
+              <a href={nowCard.ctaHref} className={`${daBtn} mt-8 w-full sm:w-auto`}>{nowCard.ctaLabel}</a>
+              <span className="font-da-sans text-[14px] text-da-cream/70 mt-3">{nowCard.note}</span>
             </div>
           </div>
         </section>
@@ -132,10 +145,10 @@ export default function Home() {
         <section id="press" className={`${section} pt-24`}>
           <h2 className={h2}>Press feature</h2>
           <p className={lead}>Coverage of the jump from big tech to building.</p>
-          <a href={links.businessInsider} className={`${cardLink} mt-9 bg-panel border border-line rounded-[28px] overflow-hidden flex flex-wrap`}>
-            <div className="flex-[1_1_360px] min-w-0 min-h-[460px] bg-accent flex items-center justify-center px-6 py-10">
+          <a href={links.businessInsider} className={`${cardLink} mt-9 bg-panel border border-line rounded-[24px] md:rounded-[28px] overflow-hidden flex flex-col md:flex-row`}>
+            <div className="md:w-[44%] flex-none min-w-0 md:min-h-[460px] bg-accent flex items-center justify-center px-6 py-10">
               <div className="w-[300px] max-w-full bg-paper text-newsprint px-4 pt-4 pb-5 -rotate-3 shadow-[18px_18px_0_var(--color-ink),0_24px_40px_-18px_color-mix(in_srgb,var(--color-newsprint)_50%,transparent)]" aria-hidden="true">
-                <div className="flex justify-between text-[9px] font-semibold tracking-[0.04em] border-b border-newsprint pb-1">
+                <div className="flex justify-between gap-2 whitespace-nowrap text-[8px] sm:text-[9px] font-semibold tracking-[0.02em] border-b border-newsprint pb-1">
                   <span>Vol. 2026</span><span>As seen in Business Insider</span><span>Founder edition</span>
                 </div>
                 <p className="font-display font-bold text-[34px] leading-none tracking-[-0.03em] text-center pt-2 pb-1.5 border-b-[3px] border-double border-newsprint">The Feature</p>
@@ -154,9 +167,9 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="flex-[1.4_1_420px] min-w-0 p-8 md:p-12 flex flex-col gap-4 justify-center">
+            <div className="flex-1 min-w-0 p-6 md:p-10 lg:p-12 flex flex-col gap-4 justify-center">
               <Image src="/assets/redesign/business-insider-logo.svg" alt="Business Insider" width={1365} height={120} className="h-[22px] w-auto self-start" />
-              <h3 className="font-display text-[26px] md:text-[32px] font-semibold leading-[1.2] text-body">I left Google after making nearly $1M in a year. Fears about layoffs and missing out on the AI boom gave me the push.</h3>
+              <h3 className="font-display text-[23px] md:text-[26px] lg:text-[32px] font-semibold leading-[1.2] text-body">I left Google after making nearly $1M in a year. Fears about layoffs and missing out on the AI boom gave me the push.</h3>
               <p className="text-[15px] text-muted">By Jacob Zinkula · June 2026</p>
               <p className="text-[17px] text-muted">How a 20-year enterprise seller walked away from a near-$1M year at Google Cloud to start building AI tools for account executives.</p>
               <span className={`${btnPrimary} self-start mt-2`}>Read the story</span>
@@ -171,13 +184,15 @@ export default function Home() {
         {/* TOOLS */}
         <section id="tools" className={`${section} pt-24`}>
           <h2 className={h2}>Things I&apos;ve shipped</h2>
-          <a href={nowCard.ctaHref} className={`${cardLink} mt-9 bg-da-forest text-da-cream rounded-[24px] p-8 flex flex-wrap gap-6 items-center hover:bg-da-forest-muted`}>
-            <div className="flex-[1_1_420px] min-w-0">
-              <span className="text-[13px] font-semibold text-da-brass-light">2026 · Flagship</span>
-              <Image src="/assets/redesign/deadaccount-logo-cream.png" alt="DeadAccount" width={641} height={96} className="h-9 md:h-10 w-auto mt-2" />
-              <p className="text-[16px] text-da-on-forest mt-3">Agentic account prioritization. Know which accounts are alive before you spend a week on them.</p>
+          <a href={nowCard.ctaHref} className={`${cardLink} da-plate relative overflow-hidden mt-9 text-da-cream rounded-[6px] p-6 md:p-10 flex flex-wrap gap-6 items-center justify-between group`}>
+            <DaWaves />
+            <div className="relative flex-[1_1_420px] min-w-0">
+              <span className={daKicker}>2026 · Flagship</span>
+              <Image src="/assets/redesign/deadaccount-logo-cream.png" alt="DeadAccount" width={641} height={96} className="h-9 md:h-10 w-auto mt-3" />
+              <p className="font-da-display italic text-da-cream text-[22px] md:text-[26px] leading-[1.25] mt-3">Know which accounts are alive before you spend a week on them.</p>
+              <p className="font-da-sans text-[15px] text-da-cream/75 mt-1.5">Agentic account prioritization.</p>
             </div>
-            <span className="bg-da-cream text-da-forest rounded-full px-6 py-3.5 font-semibold underline underline-offset-4">{nowCard.ctaLabel}</span>
+            <span className={`${daBtn} relative w-full sm:w-auto group-hover:bg-white`}>{nowCard.ctaLabel}</span>
           </a>
           {appGroups.map((g) => (
             <div key={g.title}>
@@ -214,10 +229,10 @@ export default function Home() {
             </div>
 
             <h3 className="font-display text-[26px] font-semibold text-ink mt-14">Latest</h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-5">
-              <a href={links.oliAhadEpisode} {...newTab(links.oliAhadEpisode)} className={`${cardLink} bg-panel rounded-[18px] overflow-hidden flex flex-col`}>
-                <div className="aspect-video bg-ink relative flex items-center justify-center">
-                  <Image src="/assets/redesign/oli-ahad-episode.webp" alt="" fill sizes="(max-width: 768px) 100vw, 380px" className="object-cover" />
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-5">
+              <a href={links.oliAhadEpisode} {...newTab(links.oliAhadEpisode)} className={`${cardLink} md:col-span-2 lg:col-span-1 bg-panel rounded-[18px] overflow-hidden flex flex-col md:flex-row lg:flex-col md:items-center lg:items-stretch`}>
+                <div className="aspect-video md:w-1/2 lg:w-full flex-none bg-ink relative flex items-center justify-center">
+                  <Image src="/assets/redesign/oli-ahad-episode.webp" alt="" fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover" />
                   <svg className="relative" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="var(--color-accent)" /><path d="M26 21l18 11-18 11z" fill="var(--color-panel)" /></svg>
                   <span className="absolute right-3 bottom-2.5 bg-black/75 text-white text-[12px] px-2 py-0.5 rounded-md">2:10:08</span>
                 </div>
@@ -228,13 +243,13 @@ export default function Home() {
               </a>
               <a href="#writing" className={`${cardLink} bg-panel rounded-[18px] p-6 flex flex-col gap-2.5`}>
                 <span className={kicker}>Note · founder life</span>
-                <h3 className={`font-display text-[21px] font-semibold text-ink leading-[1.2]`}>i can&apos;t make feeling certain a requirement for doing the work</h3>
+                <h3 className={`font-display text-[21px] font-semibold text-ink leading-[1.2]`}>I can&apos;t make feeling certain a requirement for doing the work</h3>
                 <p className="text-[15px] text-muted">On planning mode, uncertainty and shipping before you feel ready.</p>
                 <span className="text-[13px] text-muted mt-auto">Dec 2026 · 2 min read</span>
               </a>
               <Link href="/writing/top-earning-aes-are-lazy" className={`${cardLink} bg-panel rounded-[18px] p-6 flex flex-col gap-2.5`}>
                 <span className={kicker}>Essay · selling</span>
-                <h3 className={`font-display text-[21px] font-semibold text-ink leading-[1.2]`}>top earning AEs are lazy</h3>
+                <h3 className={`font-display text-[21px] font-semibold text-ink leading-[1.2]`}>Top earning AEs are lazy</h3>
                 <p className="text-[15px] text-muted">The best reps close fewer deals. They&apos;re just better at picking where to spend their time.</p>
                 <span className="text-[13px] text-muted mt-auto">Essay · 3 min read</span>
               </Link>
@@ -259,7 +274,7 @@ export default function Home() {
           <div className="flex-[1_1_320px] min-w-0">
             <h2 className={h2}>A seller who decided to build</h2>
             <div className="relative mt-7 w-full max-w-[440px] h-[300px] rounded-[20px] overflow-hidden">
-              <Image src="/assets/redesign/dhaka-team.webp" alt="The Mangosteen Studio team working together in Dhaka" fill sizes="(max-width: 480px) 100vw, 440px" className="object-cover object-[25%_70%]" />
+              <Image src="/assets/redesign/dhaka-team.webp" alt="The Mangosteen Studio team working together in Dhaka" fill sizes="(max-width: 480px) 100vw, 440px" className="object-cover object-[25%_85%]" />
             </div>
             <p className="text-[14px] text-muted mt-2.5">Late night build session with the team in Dhaka</p>
           </div>
@@ -272,7 +287,7 @@ export default function Home() {
 
         {/* SPEAKING */}
         <section id="speaking" className={section}>
-          <div className="bg-panel border border-line rounded-[28px] p-8 md:p-12 flex flex-wrap gap-10">
+          <div className="bg-panel border border-line rounded-[24px] md:rounded-[28px] p-6 md:p-10 lg:p-12 flex flex-wrap gap-10">
             <div className="flex-[1_1_380px] min-w-0">
               <p className="inline-block bg-soft text-ink text-[14px] font-semibold px-3.5 py-1.5 rounded-full mb-[18px]">In Dhaka for most of December</p>
               <h2 className="font-display font-semibold text-[34px] md:text-[40px] leading-[1.05] text-ink">Speaking and podcasts</h2>

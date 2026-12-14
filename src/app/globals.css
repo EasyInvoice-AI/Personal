@@ -26,6 +26,7 @@
   --color-da-cream: #F2EDE2;
   --color-da-on-forest: #C9D3CC;
   --color-da-brass-light: #C4A06E;
+  --color-da-forest-deep: #142820;
   /* Newsprint greys for the press clipping */
   --color-paper: #F2F3F0;
   --color-paper-shade: #D9DCD8;
@@ -34,6 +35,9 @@
 
   --font-display: var(--font-poppins), var(--font-montserrat), sans-serif;
   --font-sans: var(--font-montserrat), var(--font-poppins), sans-serif;
+  --font-da-display: var(--font-cormorant), Georgia, serif;
+  --font-da-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-da-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
@@ -59,4 +63,9 @@ body {
   background-image: radial-gradient(color-mix(in srgb, var(--color-newsprint) 28%, transparent) 1px, transparent 1.3px);
   background-size: 4px 4px;
   mix-blend-mode: multiply;
+}
+
+/* DeadAccount plate: same gradient as deadaccount.ai's stat plates */
+.da-plate {
+  background: linear-gradient(135deg, var(--color-da-forest-muted) 0%, var(--color-da-forest) 50%, var(--color-da-forest-deep) 100%);
 }
