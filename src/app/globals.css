@@ -20,6 +20,12 @@
   --color-panel: #FFFFFF;
   --color-on-ink: #DCCFE0;
   --color-on-ink-accent: #E9B6CD;
+  /* DeadAccount brand, from deadaccount-website app/globals.css */
+  --color-da-forest: #1F3A2E;
+  --color-da-forest-muted: #28473A;
+  --color-da-cream: #F2EDE2;
+  --color-da-on-forest: #C9D3CC;
+  --color-da-brass-light: #C4A06E;
   /* Newsprint greys for the press clipping */
   --color-paper: #F2F3F0;
   --color-paper-shade: #D9DCD8;

@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Ban, Newspaper, TrendingUp, MessageSquareText, Bitcoin, Mail } from 'lucide-react';
+import { Newspaper, TrendingUp, MessageSquareText, Bitcoin, Mail } from 'lucide-react';
 import { nowCard, proofStats, linkedinFollowers, authorshipLine, xUrl, toolUrls, links } from '@/content/home';
 
 const btn = 'inline-block rounded-full px-6 py-3.5 font-semibold no-underline';
@@ -108,15 +108,18 @@ export default function Home() {
 
         {/* NOW */}
         <section className={section} aria-labelledby="now-title">
-          <div className="bg-ink text-white rounded-[28px] p-8 md:p-12 flex flex-wrap gap-10 items-center justify-between">
+          <div className="bg-da-forest text-da-cream rounded-[28px] p-8 md:p-12 flex flex-wrap gap-10 items-center justify-between">
             <div className="flex-[1_1_480px] min-w-0">
-              <p className="text-[14px] font-semibold text-on-ink-accent mb-3">Now</p>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-5">
+                <Image src="/assets/redesign/deadaccount-logo-cream.png" alt="DeadAccount" width={641} height={96} className="h-8 md:h-9 w-auto" />
+                <span className="text-[13px] font-semibold uppercase tracking-[0.12em] text-da-brass-light border-l border-da-on-forest/40 pl-4">Now</span>
+              </div>
               <h2 id="now-title" className="font-display font-semibold text-[34px] md:text-[46px] leading-[1.05]">{nowCard.title}</h2>
-              <p className="text-[18px] text-on-ink mt-3.5 max-w-[560px]">Every territory I ever worked had dead accounts hiding in it. DeadAccount researches your whole book and sends a ranked game plan every Monday, with the reason behind each move.</p>
+              <p className="text-[18px] text-da-on-forest mt-3.5 max-w-[560px]">Every territory I ever worked had dead accounts hiding in it. DeadAccount researches your whole book and sends a ranked game plan every Monday, with the reason behind each move.</p>
             </div>
             <div className="flex flex-col gap-3 items-start">
-              <a href={nowCard.ctaHref} className="bg-panel text-ink rounded-full px-[26px] py-[15px] font-semibold no-underline hover:bg-soft">{nowCard.ctaLabel}</a>
-              <span className="text-[14px] text-on-ink-accent">{nowCard.note}</span>
+              <a href={nowCard.ctaHref} className="bg-da-cream text-da-forest rounded-full px-[26px] py-[15px] font-semibold underline underline-offset-4 hover:bg-white">{nowCard.ctaLabel}</a>
+              <span className="text-[14px] text-da-on-forest">{nowCard.note}</span>
             </div>
           </div>
         </section>
@@ -164,22 +167,21 @@ export default function Home() {
         {/* TOOLS */}
         <section id="tools" className={`${section} pt-24`}>
           <h2 className={h2}>Things I&apos;ve shipped</h2>
-          <a href={nowCard.ctaHref} className={`${cardLink} mt-9 bg-panel border border-line rounded-[24px] p-8 flex flex-wrap gap-6 items-center hover:border-ink`}>
-            <span className="w-[72px] h-[72px] rounded-[20px] bg-ink text-white flex items-center justify-center flex-none" aria-hidden="true"><Ban size={36} strokeWidth={2} /></span>
+          <a href={nowCard.ctaHref} className={`${cardLink} mt-9 bg-da-forest text-da-cream rounded-[24px] p-8 flex flex-wrap gap-6 items-center hover:bg-da-forest-muted`}>
             <div className="flex-[1_1_420px] min-w-0">
-              <span className={kicker}>2026 · Flagship</span>
-              <h3 className="font-display text-[30px] font-semibold text-ink mt-1">DeadAccount</h3>
-              <p className="text-[16px] text-muted mt-1.5">Agentic account prioritization. Know which accounts are alive before you spend a week on them.</p>
+              <span className="text-[13px] font-semibold text-da-brass-light">2026 · Flagship</span>
+              <Image src="/assets/redesign/deadaccount-logo-cream.png" alt="DeadAccount" width={641} height={96} className="h-9 md:h-10 w-auto mt-2" />
+              <p className="text-[16px] text-da-on-forest mt-3">Agentic account prioritization. Know which accounts are alive before you spend a week on them.</p>
             </div>
-            <span className="bg-ink text-white rounded-full px-6 py-3.5 font-semibold">{nowCard.ctaLabel}</span>
+            <span className="bg-da-cream text-da-forest rounded-full px-6 py-3.5 font-semibold underline underline-offset-4">{nowCard.ctaLabel}</span>
           </a>
           {appGroups.map((g) => (
             <div key={g.title}>
               <h3 className="font-display text-[18px] font-semibold text-ink mt-10">{g.title}</h3>
               <div className={`grid grid-cols-1 ${g.cols} gap-5 mt-4`}>
                 {g.apps.map((t) => (
-                  <a key={t.name} href={t.href} className={`${cardLink} bg-panel border border-line rounded-[20px] p-[26px] flex flex-col gap-2.5 hover:border-ink`}>
-                    <span className="w-11 h-11 rounded-xl bg-soft text-accent flex items-center justify-center" aria-hidden="true"><t.icon size={22} strokeWidth={2} /></span>
+                  <a key={t.name} href={t.href} className={`${cardLink} bg-soft border border-transparent rounded-[20px] p-[26px] flex flex-col gap-2.5 hover:border-ink`}>
+                    <span className="w-11 h-11 rounded-xl bg-panel text-accent flex items-center justify-center" aria-hidden="true"><t.icon size={22} strokeWidth={2} /></span>
                     <span className={kicker}>{t.tag}</span>
                     <h4 className="font-display text-[22px] font-semibold text-ink">{t.name}</h4>
                     <p className="text-[15px] text-muted">{t.blurb}</p>
@@ -210,9 +212,10 @@ export default function Home() {
             <h3 className="font-display text-[26px] font-semibold text-ink mt-14">Latest</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-5">
               <a href={links.oliAhadEpisode} {...newTab(links.oliAhadEpisode)} className={`${cardLink} bg-panel rounded-[18px] overflow-hidden flex flex-col`}>
-                <div className="h-[168px] bg-ink relative flex items-center justify-center">
-                  <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="var(--color-accent)" /><path d="M26 21l18 11-18 11z" fill="var(--color-panel)" /></svg>
-                  <span className="absolute right-3 bottom-2.5 bg-white/15 text-white text-[12px] px-2 py-0.5 rounded-md">2:10:08</span>
+                <div className="aspect-video bg-ink relative flex items-center justify-center">
+                  <Image src="/assets/redesign/oli-ahad-episode.webp" alt="" fill sizes="(max-width: 768px) 100vw, 380px" className="object-cover" />
+                  <svg className="relative" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="var(--color-accent)" /><path d="M26 21l18 11-18 11z" fill="var(--color-panel)" /></svg>
+                  <span className="absolute right-3 bottom-2.5 bg-black/75 text-white text-[12px] px-2 py-0.5 rounded-md">2:10:08</span>
                 </div>
                 <div className="px-[22px] pt-5 pb-6">
                   <span className={kicker}>Podcast · with Oli Ahad</span>
