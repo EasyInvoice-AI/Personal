@@ -35,9 +35,6 @@
 
   --font-display: var(--font-poppins), var(--font-montserrat), sans-serif;
   --font-sans: var(--font-montserrat), var(--font-poppins), sans-serif;
-  --font-da-display: var(--font-cormorant), Georgia, serif;
-  --font-da-mono: var(--font-plex-mono), ui-monospace, monospace;
-  --font-da-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {

@@ -66,8 +66,8 @@ function DaWaves({ className = '' }) {
   );
 }
 
-const daKicker = 'font-da-mono text-[12px] uppercase tracking-[0.2em] text-da-brass-light';
-const daBtn = 'inline-block text-center bg-da-cream text-da-forest font-da-mono text-[13px] uppercase tracking-[0.14em] px-6 py-4 no-underline hover:bg-white';
+const daKicker = 'text-[13px] font-semibold text-da-brass-light';
+const daBtn = 'inline-block text-center rounded-full bg-da-cream text-da-forest font-semibold px-6 py-3.5 no-underline hover:bg-white';
 
 function Signature({ as: Tag = 'span', className = '' }) {
   return <Tag className={`font-[family-name:var(--font-script)] lowercase text-ink leading-none ${className}`}>yousuf imran</Tag>;
@@ -128,19 +128,19 @@ export default function Home() {
 
         {/* NOW */}
         <section className={section} aria-labelledby="now-title">
-          <div className="da-plate relative overflow-hidden text-da-cream rounded-[6px] px-6 py-8 md:px-10 md:py-9 flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
+          <div className="da-plate relative overflow-hidden text-da-cream rounded-[24px] md:rounded-[28px] px-6 py-8 md:px-10 md:py-9 flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
             <DaWaves />
             <div className="relative flex-1 min-w-0">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <Image src="/assets/redesign/deadaccount-logo-cream.png" alt="DeadAccount" width={641} height={96} className="h-6 md:h-7 w-auto" />
                 <span className={`${daKicker} sm:border-l sm:border-da-cream/30 sm:pl-4`}>What I&apos;m building now</span>
               </div>
-              <h2 id="now-title" className="font-da-display italic font-normal text-[30px] md:text-[38px] leading-[1.15] mt-3">{nowCard.title}</h2>
-              <p className="font-da-sans text-[15px] md:text-[16px] leading-[1.6] text-da-cream/75 mt-2 max-w-[600px]">Every territory I ever worked had dead accounts hiding in it. DeadAccount researches your whole book and sends a ranked game plan every Monday, with the reason behind each move.</p>
+              <h2 id="now-title" className="font-display font-semibold text-[30px] md:text-[38px] leading-[1.1] mt-3">{nowCard.title}</h2>
+              <p className="text-[16px] md:text-[17px] text-da-on-forest mt-2.5 max-w-[600px]">Every territory I ever worked had dead accounts hiding in it. DeadAccount researches your whole book and sends a ranked game plan every Monday, with the reason behind each move.</p>
             </div>
             <div className="relative flex flex-col items-stretch md:items-center gap-2.5 flex-none">
               <a href={nowCard.ctaHref} className={daBtn}>{nowCard.ctaLabel}</a>
-              <span className="font-da-sans text-[13px] text-da-cream/70 text-center">{nowCard.note}</span>
+              <span className="text-[13px] text-da-on-forest text-center">{nowCard.note}</span>
             </div>
           </div>
         </section>
@@ -188,13 +188,12 @@ export default function Home() {
         {/* TOOLS */}
         <section id="tools" className={`${section} pt-24`}>
           <h2 className={h2}>Things I&apos;ve shipped</h2>
-          <a href={nowCard.ctaHref} className={`${cardLink} da-plate relative overflow-hidden mt-9 text-da-cream rounded-[6px] p-6 md:p-10 flex flex-wrap gap-6 items-center justify-between group`}>
+          <a href={nowCard.ctaHref} className={`${cardLink} da-plate relative overflow-hidden mt-9 text-da-cream rounded-[24px] p-6 md:p-8 flex flex-wrap gap-6 items-center justify-between group`}>
             <DaWaves />
             <div className="relative flex-[1_1_420px] min-w-0">
               <span className={daKicker}>2026 · Flagship</span>
               <Image src="/assets/redesign/deadaccount-logo-cream.png" alt="DeadAccount" width={641} height={96} className="h-9 md:h-10 w-auto mt-3" />
-              <p className="font-da-display italic text-da-cream text-[22px] md:text-[26px] leading-[1.25] mt-3">Know which accounts are alive before you spend a week on them.</p>
-              <p className="font-da-sans text-[15px] text-da-cream/75 mt-1.5">Agentic account prioritization.</p>
+              <p className="text-[16px] text-da-on-forest mt-3">Agentic account prioritization. Know which accounts are alive before you spend a week on them.</p>
             </div>
             <span className={`${daBtn} relative w-full sm:w-auto group-hover:bg-white`}>{nowCard.ctaLabel}</span>
           </a>
