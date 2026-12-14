@@ -61,13 +61,11 @@ export const links = {
     "https://www.businessinsider.com/google-employee-made-one-million-explains-why-left-big-tech2026-6",
 };
 
-// Other coverage of the Business Insider story: international first, then India (highest authority first), Bangladesh last.
+// Other coverage of the Business Insider story: US first, then India (highest authority first), then Taiwan, Bangladesh last.
 // URLs resolved from Google News; headlines are the publishers' own, dates are publish dates (checked 2026-12-14).
 export const pressCoverage = [
   { outlet: "Entrepreneur", region: "US", date: "July 2026", url: "https://www.entrepreneur.com/business-news/google-paid-him-986000-in-a-single-year-heres-why-he-still-left",
     headline: "Google Paid Him $986,000 in a Single Year. Here's Why He Still Left: 'Life-Changing Money'" },
-  { outlet: "Liberty Times", region: "Taiwan", date: "June 2026", lang: "zh-Hant", url: "https://ec.ltn.com.tw/article/breakingnews/5487271",
-    headline: "放棄年收3000萬Google工作不後悔 他親曝背後原因「更值錢」" },
   { outlet: "The Times of India", region: "India", date: "June 2026", url: "https://timesofindia.indiatimes.com/world/us/meet-yousuf-imran-google-executive-who-walked-away-from-1-million-salary-over-fears-about-ai-and-job-security/articleshow/132073164.cms",
     headline: "Meet Yousuf Imran, Google executive who walked away from $1 million salary over fears about AI and job security" },
   { outlet: "NDTV", region: "India", date: "June 2026", url: "https://www.ndtv.com/offbeat/from-bangladesh-to-silicon-valley-techie-quits-rs-9-4-crore-google-job-to-launch-his-own-ai-start-up-11706171",
@@ -84,6 +82,8 @@ export const pressCoverage = [
     headline: "Why Yousuf Imran, a 41-year-old techie, quit a Rs 9.3 crore Google job" },
   { outlet: "News18", region: "India", date: "June 2026", url: "https://www.news18.com/viral/ex-google-employee-quits-rs-9-3-crore-job-says-i-felt-fomo-around-ai-boom-ws-l-10181381.html",
     headline: "Ex-Google Employee Quits Rs 9.3 Crore Job, Says 'I Felt FOMO Around AI Boom'" },
+  { outlet: "Liberty Times", region: "Taiwan", date: "June 2026", lang: "zh-Hant", url: "https://ec.ltn.com.tw/article/breakingnews/5487271",
+    headline: "放棄年收3000萬Google工作不後悔 他親曝背後原因「更值錢」" },
   { outlet: "Daily Inqilab", region: "Bangladesh", date: "June 2026", lang: "bn", url: "https://dailyinqilab.com/international/news/910684",
     headline: "কেন গুগলের ১২ কোটি টাকার লোভনীয় চাকরি ছাড়লেন বাংলাদেশি বংশোদ্ভূত ইউসুফ ইমরান" },
 ];
