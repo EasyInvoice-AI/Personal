@@ -1,6 +1,7 @@
 import { Space_Mono, Playfair_Display, Mrs_Saint_Delafield, Poppins, Montserrat, Newsreader, Inter } from "next/font/google";
 import ScrollObserver from '@/components/ScrollObserver';
 import "./globals.css";
+import { SITE_URL, SHARE_IMAGE } from '@/lib/meta';
 
 const spaceMono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-mono" });
 const playfair = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-serif" });
@@ -12,8 +13,6 @@ const montserrat = Montserrat({ subsets: ["latin"], weight: ["400", "500", "600"
 const newsreader = Newsreader({ subsets: ["latin"], axes: ["opsz"], variable: "--font-newsreader" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
-const SITE_URL = "https://yousufimran.com";
-const SHARE_IMAGE = `${SITE_URL}/avatar_links_sketch.png`;
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),

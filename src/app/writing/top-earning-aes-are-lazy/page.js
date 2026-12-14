@@ -1,6 +1,8 @@
-'use client';
-
 import ArticleShell from '@/components/ArticleShell';
+import { essays } from '@/content/essays';
+import { essayMetadata } from '@/lib/meta';
+
+export const metadata = essayMetadata(essays, '/writing/top-earning-aes-are-lazy');
 
 export default function ArticlePage() {
   return (
