@@ -360,7 +360,7 @@ export default function Home() {
 
         {/* SUBSCRIBE (UI only, not connected to any email service yet) */}
         <section id="subscribe" className={`${section} py-24`}>
-          <div className="bg-accent text-white rounded-[28px] px-6 md:px-12 py-16 flex flex-col items-center text-center gap-3.5">
+          <div className="bg-ink text-white rounded-[28px] px-6 md:px-12 py-16 flex flex-col items-center text-center gap-3.5">
             <h2 className="font-display font-semibold text-[36px] md:text-[48px] leading-[1.05]">One honest note a week</h2>
             <p className="text-[18px] text-white max-w-[540px]">Sales judgment and founder notes, straight to your inbox. No spam, no AI-written filler.</p>
             {/* A div, not a form: with no handler, Enter would put the email in the URL. */}
