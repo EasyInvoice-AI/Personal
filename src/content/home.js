@@ -49,6 +49,8 @@ export const toolUrls = {
 };
 
 export const links = {
+  // Yousuf's booking page (from Naimur, 2026-12-14).
+  booking: "https://calendar.app.google/Xi3QeLVmG7SUWWxr7",
   youtube: "https://www.youtube.com/@yousufimran",
   // Oli Ahad episode, found on @yousufimran 2026-12-10 (2:10:08).
   oliAhadEpisode: "https://www.youtube.com/watch?v=EKJFBnNpdt8",

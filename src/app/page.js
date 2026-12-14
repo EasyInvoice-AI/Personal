@@ -42,7 +42,7 @@ const appGroups = [
 ];
 
 const channels = [
-  { id: 'writing', href: '#writing', tag: 'Essays and notes', name: 'Writing', blurb: 'What 20 years of quota taught me, one post at a time.', cta: 'Read →' },
+  { id: 'writing', href: '/writing', tag: 'Essays and notes', name: 'Writing', blurb: 'What 20 years of quota taught me, one post at a time.', cta: 'Read →' },
   { href: links.youtube, tag: 'Long-form video', name: 'YouTube', blurb: 'Founder life, Bangladesh, AI and GTM, plus every launch.', cta: 'Watch →' },
   { href: links.oliAhadEpisode, tag: 'Guest appearances', name: 'Podcasts', blurb: 'Long conversations on AI, selling and building from Dhaka.', cta: 'Listen →' },
   { href: links.linkedin, tag: linkedinFollowers, name: 'LinkedIn', blurb: 'Daily takes on AE life. Written by me, not an AI.', cta: 'Follow →' },
@@ -56,7 +56,7 @@ const topics = [
 ];
 
 const footerCols = [
-  { head: 'Read', items: [['Writing', '#writing'], ['Podcasts', '#watch'], ['Press', '#press'], ['Newsletter', '#subscribe']] },
+  { head: 'Read', items: [['Writing', '/writing'], ['Podcasts', '#watch'], ['Press', '#press'], ['Newsletter', '#subscribe']] },
   { head: 'Build', items: [['DeadAccount', toolUrls.deadAccount], ['Territory News', toolUrls.territoryNews], ['Mangosteen Studio', links.studio]] },
   { head: 'Follow', items: [['LinkedIn', links.linkedin], ['YouTube', links.youtube], ['X', xUrl], ['TikTok', links.tiktok]] },
 ];
@@ -89,7 +89,7 @@ export default function Home() {
         <nav aria-label="Main" className={`${section} pt-3.5 lg:py-[18px] grid grid-cols-[1fr_auto] lg:flex items-center gap-x-7`}>
           <a href="#top" className="no-underline lg:mr-auto" aria-label="Yousuf Imran, home"><Signature className="text-[32px] md:text-[40px]" /></a>
           <div className="col-span-2 row-start-2 lg:order-none -mx-4 px-4 md:mx-0 md:px-0 overflow-x-auto [scrollbar-width:none] flex items-center gap-x-6 lg:gap-x-7 whitespace-nowrap text-[15px] py-3 lg:py-0">
-            {[['Writing', '#writing'], ['Watch and listen', '#watch'], ['Tools', '#tools'], ['About', '#about'], ['Press', '#press'], ['Speaking', '#speaking']].map(([label, href]) => (
+            {[['Writing', '/writing'], ['Watch and listen', '#watch'], ['Tools', '#tools'], ['About', '#about'], ['Press', '#press'], ['Speaking', '#speaking']].map(([label, href]) => (
               <a key={href} href={href} className="text-body no-underline hover:text-ink">{label}</a>
             ))}
           </div>
@@ -105,7 +105,7 @@ export default function Home() {
             <h1 className="font-display font-bold text-[44px] md:text-[52px] lg:text-[68px] leading-[1.04] tracking-[-0.015em] text-ink">I build what I know.</h1>
             <p className="text-[17px] lg:text-[19px] text-muted mt-5 lg:mt-6 max-w-[520px]">20 years carrying a quota at Salesforce and Google Cloud. Now building the tools I wished I had, and writing down what I learn from the founder seat.</p>
             <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-3 mt-8 text-center">
-              <a href="#writing" className={btnPrimary}>Read the latest</a>
+              <a href="/writing" className={btnPrimary}>Read the latest</a>
               <a href={links.oliAhadEpisode} {...newTab(links.oliAhadEpisode)} className={btnOutline}>Watch the podcast</a>
             </div>
             <a href="#press" className="mt-7 inline-flex flex-wrap items-center gap-x-2 gap-y-2 text-[14px] text-muted underline underline-offset-4 decoration-muted hover:decoration-ink">
@@ -188,7 +188,7 @@ export default function Home() {
           </a>
           <div className="mt-5 bg-soft rounded-[20px] px-7 py-6 flex flex-wrap gap-4 items-center justify-between">
             <p className="text-[16px] text-body max-w-[640px]">Writing about AEs, leaving big tech, or AI and startups in Bangladesh? Yousuf is happy to talk.</p>
-            <a href="#speaking" className={`${btnOutline} px-[22px] py-3`}>Press inquiries</a>
+            <a href={links.booking} {...newTab(links.booking)} className={`${btnOutline} px-[22px] py-3`}>Press inquiries</a>
           </div>
         </section>
 
@@ -267,7 +267,7 @@ export default function Home() {
                   <span className="inline-flex items-center gap-1.5 text-[13px] text-muted mt-auto">Nov 2026 ·<Mic size={14} strokeWidth={2} aria-hidden="true" /><span className="sr-only">Audio:</span>Bangla, English ·<Captions size={14} strokeWidth={2} aria-hidden="true" /><span className="sr-only">Subtitles:</span>English</span>
                 </div>
               </a>
-              <a href="#writing" className={`${cardLink} bg-panel rounded-[18px] overflow-hidden flex flex-col`}>
+              <a href="/writing" className={`${cardLink} bg-panel rounded-[18px] overflow-hidden flex flex-col`}>
                 <div className="aspect-video flex-none relative bg-ink overflow-hidden" aria-hidden="true"><Image src="/assets/redesign/latest-note.webp" alt="" fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover" /></div>
                 <div className="px-[22px] pt-5 pb-6 flex flex-col gap-2.5 flex-1">
                 <span className={kicker}>Note · founder life</span>
@@ -324,7 +324,7 @@ export default function Home() {
               <p className="inline-block bg-soft text-ink text-[14px] font-semibold px-3.5 py-1.5 rounded-full mb-[18px]">In Dhaka for most of December</p>
               <h2 className="font-display font-semibold text-[34px] md:text-[40px] leading-[1.05] text-ink">Speaking and podcasts</h2>
               <p className="text-[17px] text-muted mt-3.5">I love long conversations. If your show, team or event wants an honest take from someone who sold for 20 years and is now building, let&apos;s talk.</p>
-              <a href="#speaking" className={`${btnPrimary} mt-6`}>Book a conversation</a>
+              <a href={links.booking} {...newTab(links.booking)} className={`${btnPrimary} mt-6`}>Book a conversation</a>
               <p className="text-[14px] text-muted mt-[18px]">I also take on a few advisory clients for GTM strategy and AE coaching.</p>
             </div>
             <div className="flex-[1_1_380px] min-w-0 flex flex-col gap-3">
