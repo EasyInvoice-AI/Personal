@@ -84,7 +84,11 @@ export default function Home() {
               <a href="#writing" className={btnPrimary}>Read the latest</a>
               <a href={links.oliAhadEpisode} {...newTab(links.oliAhadEpisode)} className={btnOutline}>Watch the podcast</a>
             </div>
-            <p className="text-[14px] text-muted mt-7">As featured in <a href="#press" className="text-ink font-semibold underline underline-offset-4">Business Insider</a></p>
+            <a href="#press" className="mt-7 inline-flex flex-wrap items-center gap-x-3 gap-y-2 text-[14px] text-muted underline underline-offset-4 decoration-muted hover:decoration-ink">
+              As featured in
+              {/* Business Insider 2023 wordmark, public domain, from Wikimedia Commons */}
+              <Image src="/assets/redesign/business-insider-logo.svg" alt="Business Insider" width={1365} height={120} className="h-[18px] w-auto" />
+            </a>
           </div>
 
           <div className="flex-[1_1_460px] min-w-0 relative h-[480px] md:h-[560px]">
@@ -151,7 +155,7 @@ export default function Home() {
               </div>
             </div>
             <div className="flex-[1.4_1_420px] min-w-0 p-8 md:p-12 flex flex-col gap-4 justify-center">
-              <p className="font-display text-[18px] font-bold text-ink tracking-[-0.01em]">Business Insider</p>
+              <Image src="/assets/redesign/business-insider-logo.svg" alt="Business Insider" width={1365} height={120} className="h-[22px] w-auto self-start" />
               <h3 className="font-display text-[26px] md:text-[32px] font-semibold leading-[1.2] text-body">I left Google after making nearly $1M in a year. Fears about layoffs and missing out on the AI boom gave me the push.</h3>
               <p className="text-[15px] text-muted">By Jacob Zinkula · June 2026</p>
               <p className="text-[17px] text-muted">How a 20-year enterprise seller walked away from a near-$1M year at Google Cloud to start building AI tools for account executives.</p>
