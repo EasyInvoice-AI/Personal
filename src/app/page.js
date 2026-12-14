@@ -100,10 +100,10 @@ export default function Home() {
               <a href="#writing" className={btnPrimary}>Read the latest</a>
               <a href={links.oliAhadEpisode} {...newTab(links.oliAhadEpisode)} className={btnOutline}>Watch the podcast</a>
             </div>
-            <a href="#press" className="mt-7 inline-flex flex-wrap items-center gap-x-3 gap-y-2 text-[14px] text-muted underline underline-offset-4 decoration-muted hover:decoration-ink">
+            <a href="#press" className="mt-7 inline-flex flex-wrap items-center gap-x-2 gap-y-2 text-[14px] text-muted underline underline-offset-4 decoration-muted hover:decoration-ink">
               As featured in
               {/* Business Insider 2023 wordmark, public domain, from Wikimedia Commons */}
-              <Image src="/assets/redesign/business-insider-logo.svg" alt="Business Insider" width={1365} height={120} className="h-[18px] w-auto" />
+              <Image src="/assets/redesign/business-insider-logo.svg" alt="Business Insider" width={1365} height={120} className="h-3 w-auto" />
             </a>
           </div>
 
