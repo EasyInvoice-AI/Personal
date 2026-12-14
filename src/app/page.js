@@ -350,7 +350,7 @@ export default function Home() {
             <div role="group" aria-label="Subscribe by email" className="flex flex-wrap gap-2.5 mt-3.5 justify-center w-full max-w-[520px]">
               <label htmlFor="subscribe-email" className="sr-only">Email address</label>
               <input id="subscribe-email" name="email" type="email" autoComplete="email" placeholder="you@company.com" className="flex-[1_1_260px] min-w-0 text-[16px] px-5 py-[15px] rounded-[10px] bg-panel text-body placeholder:text-muted" />
-              <button type="button" className="btn-glow text-[16px] font-semibold px-[26px] py-[15px] rounded-[10px] cursor-pointer">Subscribe</button>
+              <button type="button" className="bg-page text-ink text-[16px] font-semibold px-[26px] py-[15px] rounded-[10px] cursor-pointer hover:bg-white">Subscribe</button>
             </div>
           </div>
         </section>

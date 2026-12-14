@@ -5,23 +5,23 @@ import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 
 export default function ArticlePage() {
   return (
-    <div className="min-h-screen bg-[#323232] text-[#A3A3A3] font-mono text-[13px] md:text-[14px] leading-relaxed selection:bg-[#00ff00] selection:text-black">
-      <div className="max-w-2xl mx-auto px-6 py-12 md:py-24">
+    <div className="home min-h-screen bg-page text-body font-sans text-[17px] md:text-[18px] leading-[1.7] subpixel-antialiased">
+      <div className="max-w-[720px] mx-auto px-4 md:px-8 py-10 md:py-16">
         
-        <Link href="/" className="inline-flex items-center gap-2 mb-16 hover:text-[#E0E0E0] transition-colors uppercase tracking-widest text-[10px]">
-          <ArrowLeft size={12} /> Back to home
+        <Link href="/writing" className="no-underline inline-flex items-center gap-1.5 mb-12 text-[15px] text-muted hover:text-ink">
+          <ArrowLeft size={16} strokeWidth={2} aria-hidden="true" /> All writing
         </Link>
 
         <article>
           <header className="mb-16">
-            <h1 className="text-3xl md:text-5xl text-[#E0E0E0] font-serif leading-tight mb-6 lowercase tracking-tight">
+            <h1 className="font-display font-semibold text-[36px] md:text-[52px] leading-[1.08] text-ink mb-6">
               Why Every SaaS Seller Must Understand that Compute is the New Oil
             </h1>
             <div className="flex flex-col gap-2 mb-8">
-               <div className="text-[#E0E0E0] font-bold">Yousuf Imran</div>
-               <div className="text-[10px] uppercase tracking-widest opacity-60">Confessions of an AE. Strategic AI @ Google Cloud</div>
+               <div className="text-ink font-semibold">Yousuf Imran</div>
+               <div className="text-[14px] text-muted">Confessions of an AE. Strategic AI @ Google Cloud</div>
             </div>
-            <div className="flex items-center gap-4 text-[10px] uppercase tracking-[0.2em]">
+            <div className="flex items-center gap-3 text-[14px] font-semibold text-accent">
               <span>Essay</span>
               <span className="opacity-30">•</span>
               <span>September 16, 2025</span>
@@ -42,11 +42,11 @@ export default function ArticlePage() {
             </p>
 
             <section className="space-y-4">
-              <h2 className="text-xl text-[#E0E0E0] font-serif lowercase tracking-tight mt-12">The Blind Spot: Compute as the Hidden Commodity</h2>
+              <h2 className="font-display font-semibold text-[26px] md:text-[30px] leading-[1.2] text-ink mt-12">The Blind Spot: Compute as the Hidden Commodity</h2>
               <p>
                 The critical resource of the 21st century isn't just data. It's the specialized compute power required to process that data.
               </p>
-              <p className="text-lg text-[#E0E0E0] italic border-l-2 border-[var(--color-brand-green)] pl-6 py-2 bg-[#3a3a3a]/30">
+              <p className="font-display text-[22px] leading-[1.4] text-ink italic border-l-2 border-accent pl-6 py-1">
                 Compute is the new oil.
               </p>
               <p>
@@ -77,32 +77,32 @@ export default function ArticlePage() {
               </p>
             </section>
 
-            <section className="bg-[#3a3a3a]/50 p-8 rounded-xl border border-[#4a4a4a] my-12">
-               <h3 className="text-xs uppercase tracking-[0.2em] mb-6 text-[#E0E0E0]">Three Narratives to Sell in the Age of Compute</h3>
+            <section className="bg-panel p-6 md:p-8 rounded-[16px] border border-line my-12">
+               <h3 className="text-[14px] font-semibold text-accent mb-4">Three Narratives to Sell in the Age of Compute</h3>
                
                <div className="space-y-8">
                  <div>
-                   <h4 className="text-[#E0E0E0] font-bold mb-2">1. Reliability: Securing Digital Real Estate</h4>
+                   <h4 className="text-ink font-semibold mb-2">1. Reliability: Securing Digital Real Estate</h4>
                    <p className="italic mb-2">"We've locked in multi-region, long-term compute contracts so your business never stalls. Others are renting; we own."</p>
-                   <p className="text-[12px] opacity-70">Buyers need confidence that your company isn't one infrastructure hiccup away from downtime. Position compute as strategic digital real estate you've secured, ensuring their operations won't be disrupted.</p>
+                   <p className="text-[15px] text-muted">Buyers need confidence that your company isn't one infrastructure hiccup away from downtime. Position compute as strategic digital real estate you've secured, ensuring their operations won't be disrupted.</p>
                  </div>
 
                  <div>
-                   <h4 className="text-[#E0E0E0] font-bold mb-2">2. Performance: Selling the Fast Lane</h4>
+                   <h4 className="text-ink font-semibold mb-2">2. Performance: Selling the Fast Lane</h4>
                    <p className="italic mb-2">"Speed is a feature. We invest in premium compute so your team works at the speed of thought, not the speed of a loading spinner."</p>
-                   <p className="text-[12px] opacity-70">Every click and every loading bar translates to real productivity loss. By investing in compute-optimized infrastructure, you show customers they're not just buying features—they're buying time back for their teams.</p>
+                   <p className="text-[15px] text-muted">Every click and every loading bar translates to real productivity loss. By investing in compute-optimized infrastructure, you show customers they're not just buying features—they're buying time back for their teams.</p>
                  </div>
 
                  <div>
-                   <h4 className="text-[#E0E0E0] font-bold mb-2">3. Future Proofing: Fueling Tomorrow's AI</h4>
+                   <h4 className="text-ink font-semibold mb-2">3. Future Proofing: Fueling Tomorrow's AI</h4>
                    <p className="italic mb-2">"We've secured the scarce compute required to power the AI features of tomorrow, not just the demos of today."</p>
-                   <p className="text-[12px] opacity-70">AI runs on rare, capital-intensive resources. Many SaaS vendors won't have the compute to move beyond pilot mode. By showing that you've already secured this fuel, you position yourself as a partner with a future, not just another vendor.</p>
+                   <p className="text-[15px] text-muted">AI runs on rare, capital-intensive resources. Many SaaS vendors won't have the compute to move beyond pilot mode. By showing that you've already secured this fuel, you position yourself as a partner with a future, not just another vendor.</p>
                  </div>
                </div>
             </section>
 
             <section className="space-y-4">
-              <h2 className="text-xl text-[#E0E0E0] font-serif lowercase tracking-tight mt-12">The Upsell: Selling the Private Compute Enclave</h2>
+              <h2 className="font-display font-semibold text-[26px] md:text-[30px] leading-[1.2] text-ink mt-12">The Upsell: Selling the Private Compute Enclave</h2>
               <p>
                 "Our standard platform is built on a world class, shared compute infrastructure. But your business isn't standard. For your mission critical workloads and AI ambitions, you can't just be in the fast lane; you need a private lane. We can offer you 'Dedicated Compute'."
               </p>
@@ -112,13 +112,13 @@ export default function ArticlePage() {
               <p>
                 This play directly increases deal size by creating a new, premium tier. You're not just selling the app; you're upselling them to a dedicated, private, and scarce resource (the compute itself), which justifies a significant price increase.
               </p>
-              <p className="font-bold text-[#E0E0E0]">
+              <p className="font-semibold text-ink">
                 It’s the difference between a first class seat and chartering a private jet.
               </p>
             </section>
 
             <section className="space-y-4">
-              <h2 className="text-xl text-[#E0E0E0] font-serif lowercase tracking-tight mt-12">The Urgency Play: Scarcity as Your Closing Catalyst</h2>
+              <h2 className="font-display font-semibold text-[26px] md:text-[30px] leading-[1.2] text-ink mt-12">The Urgency Play: Scarcity as Your Closing Catalyst</h2>
               <p>
                 Here's the opportunity that's never existed before in SaaS sales: genuine, undeniable scarcity.
               </p>
@@ -128,15 +128,15 @@ export default function ArticlePage() {
               <p>
                 This transforms how you close deals:
               </p>
-              <ul className="space-y-4 italic text-[#E0E0E0]">
-                <li className="border-l border-[#4a4a4a] pl-4">"We have compute capacity reserved for 50 new enterprise customers this quarter. After that, we join the waitlist with everyone else."</li>
-                <li className="border-l border-[#4a4a4a] pl-4">"Our secured GPU allocation lets us onboard you in 2 weeks. Competitors relying on spot instances? They're quoting 3-6 months."</li>
-                <li className="border-l border-[#4a4a4a] pl-4">"Lock in your pricing now. When our next compute contract renews, costs will reflect the 40% increase in GPU prices."</li>
+              <ul className="space-y-4 italic text-ink">
+                <li className="border-l-2 border-line pl-4">"We have compute capacity reserved for 50 new enterprise customers this quarter. After that, we join the waitlist with everyone else."</li>
+                <li className="border-l-2 border-line pl-4">"Our secured GPU allocation lets us onboard you in 2 weeks. Competitors relying on spot instances? They're quoting 3-6 months."</li>
+                <li className="border-l-2 border-line pl-4">"Lock in your pricing now. When our next compute contract renews, costs will reflect the 40% increase in GPU prices."</li>
               </ul>
             </section>
 
-            <section className="space-y-4 mt-12 border-t border-[#4a4a4a] pt-12">
-              <h2 className="text-xl text-[#E0E0E0] font-serif lowercase tracking-tight">The Seller's New Role</h2>
+            <section className="space-y-4 mt-12 border-t border-line pt-12">
+              <h2 className="font-display font-semibold text-[26px] md:text-[30px] leading-[1.2] text-ink">The Seller's New Role</h2>
               <p>
                 This shift reframes the role of the SaaS seller. You're not just selling access to an application anymore. You're the face of a global supply chain of compute.
               </p>
@@ -144,9 +144,9 @@ export default function ArticlePage() {
                 Your credibility will increasingly depend on your ability to articulate this reality:
               </p>
               <ul className="list-none space-y-2">
-                <li><span className="text-[#E0E0E0] font-bold">Reliability</span> is a function of resilient compute.</li>
-                <li><span className="text-[#E0E0E0] font-bold">User experience</span> is a function of allocated compute.</li>
-                <li><span className="text-[#E0E0E0] font-bold">Innovation</span> is a function of secured compute.</li>
+                <li><span className="text-ink font-semibold">Reliability</span> is a function of resilient compute.</li>
+                <li><span className="text-ink font-semibold">User experience</span> is a function of allocated compute.</li>
+                <li><span className="text-ink font-semibold">Innovation</span> is a function of secured compute.</li>
               </ul>
               <p>
                 The companies that thrive in this new era will be those that treat compute like intellectual property—a core, defendable asset.
@@ -154,22 +154,22 @@ export default function ArticlePage() {
               <p>
                 When you master this narrative, you elevate yourself from feature pitcher to strategic partner. You can make promises that can drive real impact to their business too.
               </p>
-              <p className="text-[#E0E0E0] font-serif text-lg py-4">
+              <p className="font-display text-[22px] leading-[1.4] text-ink py-4">
                 And the strongest promise you can make to a customer? That you've got enough oil in the ground to power their future.
               </p>
             </section>
           </div>
         </article>
 
-        <footer className="mt-24 pt-12 border-t border-[#4a4a4a]">
+        <footer className="mt-20 pt-10 border-t border-line">
           <div className="flex flex-col md:flex-row justify-between items-center gap-8">
-            <div className="text-[10px] uppercase tracking-widest text-[#606060]">
+            <div className="text-[14px] text-muted">
               © 2026 Yousuf Imran
             </div>
-            <div className="flex gap-6 uppercase tracking-widest text-[10px]">
-              <Link href="/links" className="hover:text-[var(--color-brand-green)] transition-colors">Links</Link>
-              <a href="https://mangosteen.studio" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--color-brand-green)] transition-colors flex items-center gap-1">
-                Studio <ArrowUpRight size={10} />
+            <div className="flex gap-6 text-[14px]">
+              <Link href="/links" className="no-underline text-muted hover:text-ink">Links</Link>
+              <a href="https://mangosteen.studio" target="_blank" rel="noopener noreferrer" className="no-underline text-muted hover:text-ink flex items-center gap-1">
+                Studio <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </div>
           </div>
