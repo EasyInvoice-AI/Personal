@@ -3,11 +3,14 @@ import Image from 'next/image';
 import { ArrowLeft, ArrowRight, FileText, PenLine } from 'lucide-react';
 import { notes } from '@/content/notes';
 import { essays } from '@/content/essays';
+import { pageMetadata } from '@/lib/meta';
 
-export const metadata = {
-  title: 'Writing | Yousuf Imran',
-  description: 'Essays on sales, AE careers and building, by Yousuf Imran.',
-};
+export const metadata = pageMetadata({
+  title: 'Writing',
+  description: 'Essays and notes on sales, AE careers and building, by Yousuf Imran.',
+  path: '/writing',
+  type: 'website',
+});
 
 
 const cover = (href) => `/assets/writing/${href.split('/').pop()}.webp`;

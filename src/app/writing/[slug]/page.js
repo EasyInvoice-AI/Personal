@@ -2,6 +2,7 @@ import ArticleShell from '@/components/ArticleShell';
 import { notFound } from 'next/navigation';
 import { ArrowUpRight } from 'lucide-react';
 import { notes } from '@/content/notes';
+import { pageMetadata } from '@/lib/meta';
 
 export const dynamicParams = false;
 
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const note = notes.find((n) => n.slug === slug);
   if (!note) return {};
-  return { title: `${note.title} | Yousuf Imran`, description: note.text.split('\n')[0].slice(0, 160) };
+  return pageMetadata({ title: note.title, description: note.text.split('\n')[0].slice(0, 160), path: `/writing/${slug}` });
 }
 
 const fmt = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
