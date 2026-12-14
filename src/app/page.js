@@ -67,7 +67,7 @@ function DaWaves({ className = '' }) {
 }
 
 const daKicker = 'text-[13px] font-semibold text-da-brass-light';
-const daBtn = 'inline-block text-center rounded-full bg-da-cream text-da-forest font-semibold px-6 py-3.5 no-underline hover:bg-white';
+const daBtn = 'inline-block text-center rounded-[10px] bg-da-cream text-da-forest font-semibold px-6 py-3.5 no-underline hover:bg-white';
 
 function Signature({ as: Tag = 'span', className = '' }) {
   return <Tag className={`font-[family-name:var(--font-script)] lowercase text-ink leading-none ${className}`}>yousuf imran</Tag>;
