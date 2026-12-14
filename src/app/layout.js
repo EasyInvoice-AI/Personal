@@ -1,4 +1,4 @@
-import { Space_Mono, Playfair_Display, Mrs_Saint_Delafield, Poppins, Montserrat, Fraunces, Inter } from "next/font/google";
+import { Space_Mono, Playfair_Display, Mrs_Saint_Delafield, Poppins, Montserrat, Newsreader, Inter } from "next/font/google";
 import ScrollObserver from '@/components/ScrollObserver';
 import "./globals.css";
 
@@ -8,8 +8,8 @@ const scriptFont = Mrs_Saint_Delafield({ subsets: ["latin"], weight: ["400"], va
 const poppins = Poppins({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-poppins" });
 const montserrat = Montserrat({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-montserrat" });
 
-// Font trial (2026-12-14): Fraunces headlines + Inter body, per the modification plan.
-const fraunces = Fraunces({ subsets: ["latin"], axes: ["opsz", "SOFT"], variable: "--font-fraunces" });
+// Font trial (2026-12-14): Newsreader headlines + Inter body (Fraunces before that).
+const newsreader = Newsreader({ subsets: ["latin"], axes: ["opsz"], variable: "--font-newsreader" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 const SITE_URL = "https://yousufimran.com";
@@ -39,7 +39,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`scroll-smooth ${poppins.variable} ${montserrat.variable} ${fraunces.variable} ${inter.variable}`}>
+    <html lang="en" className={`scroll-smooth ${poppins.variable} ${montserrat.variable} ${newsreader.variable} ${inter.variable}`}>
       <body className={`${spaceMono.variable} ${playfair.variable} ${scriptFont.variable} bg-[#323232] text-[#E0E0E0] antialiased selection:bg-[#00ff00] selection:text-black min-h-screen font-mono`}>
         <ScrollObserver />
         {children}

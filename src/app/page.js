@@ -1,11 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { NotebookPen, Target } from 'lucide-react';
+import { Target, Clock, Mic, Captions, ArrowUpRight, DoorOpen, MapPin, Bot } from 'lucide-react';
 import { nowCard, proofStats, linkedinFollowers, authorshipLine, xUrl, toolUrls, links } from '@/content/home';
 
 const btn = 'inline-block rounded-[10px] px-6 py-3.5 font-semibold no-underline';
-const btnPrimary = `${btn} bg-ink text-white hover:bg-body`;
-const btnOutline = `${btn} border-[1.5px] border-ink text-ink hover:bg-soft`;
+const btnPrimary = `${btn} btn-glow`;
+const btnOutline = `${btn} btn-glow-outline`;
 const cardLink = 'no-underline text-inherit';
 const h2 = 'font-display font-semibold text-[34px] md:text-[44px] leading-[1.05] text-ink';
 const lead = 'text-[17px] text-muted mt-2.5';
@@ -16,6 +16,12 @@ const section = 'max-w-[1264px] mx-auto px-4 md:px-8';
 const newTab = (href) => (href?.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
 // Tools shelf copy from Hasib's mockup update (2026-12-13).
+// Store marks from Simple Icons (CC0).
+const storeIcon = {
+  'App Store': 'M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701',
+  'Google Play': 'M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z',
+};
+
 const appGroups = [
   { title: 'Free resources for sellers', cols: 'md:grid-cols-3', apps: [
     { name: 'Greenfield', href: toolUrls.greenfield, domain: 'greenfield.tools', tag: 'Free', logo: '/assets/redesign/logos/greenfield.webp', tile: true, tint: '#E8F2F1',
@@ -43,10 +49,10 @@ const channels = [
 ];
 
 const topics = [
-  'Life as an AE, and why picking accounts beats closing harder',
-  'Leaving big tech comp to build from scratch',
-  'AI, startups and talent in Bangladesh',
-  'GTM in the age of agents',
+  ['Life as an AE, and why picking accounts beats closing harder', Target],
+  ['Leaving big tech comp to build from scratch', DoorOpen],
+  ['AI, startups and talent in Bangladesh', MapPin],
+  ['GTM in the age of agents', Bot],
 ];
 
 const footerCols = [
@@ -58,7 +64,7 @@ const footerCols = [
 // Wave lines from deadaccount.ai's stat plates (WavesBg), static.
 function DaWaves({ className = '' }) {
   return (
-    <svg viewBox="0 0 1600 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className={`absolute inset-0 w-full h-full pointer-events-none text-da-cream opacity-10 ${className}`}>
+    <svg viewBox="0 0 1600 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className={`absolute inset-0 w-full h-full pointer-events-none text-da-cream opacity-[0.05] [mask-image:linear-gradient(90deg,transparent,black_35%,black_70%,transparent)] ${className}`}>
       <g fill="none" stroke="currentColor">
         <path strokeWidth="1.2" d="M0 60 Q40 30,80 60 T160 60 T240 60 T320 60 T400 60 T480 60 T560 60 T640 60 T720 60 T800 60 T880 60 T960 60 T1040 60 T1120 60 T1200 60 T1280 60 T1360 60 T1440 60 T1520 60 T1600 60" />
         <path strokeWidth="0.7" d="M0 90 Q50 65,100 90 T200 90 T300 90 T400 90 T500 90 T600 90 T700 90 T800 90 T900 90 T1000 90 T1100 90 T1200 90 T1300 90 T1400 90 T1500 90 T1600 90" />
@@ -69,7 +75,7 @@ function DaWaves({ className = '' }) {
 }
 
 const daKicker = 'text-[13px] font-semibold text-da-brass-light';
-const daBtn = 'inline-block text-center rounded-[10px] bg-da-cream text-da-forest font-semibold px-6 py-3.5 no-underline hover:bg-white';
+const daBtn = 'inline-block text-center rounded-[10px] bg-da-cream text-da-forest font-semibold px-5 py-3 no-underline hover:bg-white';
 
 function Signature({ as: Tag = 'span', className = '' }) {
   return <Tag className={`font-[family-name:var(--font-script)] lowercase text-ink leading-none ${className}`}>yousuf imran</Tag>;
@@ -87,7 +93,7 @@ export default function Home() {
               <a key={href} href={href} className="text-body no-underline hover:text-ink">{label}</a>
             ))}
           </div>
-          <a href="#subscribe" className="bg-ink text-white rounded-[10px] px-5 py-2.5 lg:py-[11px] text-[15px] font-semibold no-underline hover:bg-body">Subscribe</a>
+          <a href="#subscribe" className="btn-glow rounded-[10px] px-5 py-2.5 lg:py-[11px] text-[15px] font-semibold no-underline">Subscribe</a>
         </nav>
       </div>
 
@@ -96,7 +102,7 @@ export default function Home() {
         <section id="top" className={`${section} pt-10 md:pt-16 lg:pt-[72px] pb-16 lg:pb-20 flex flex-col md:flex-row gap-10 lg:gap-14 items-center`}>
           <div className="w-full md:flex-1 min-w-0">
             <p className="text-[15px] font-semibold text-accent mb-[18px]">Seller. Founder. AE evangelist.</p>
-            <h1 className="font-display font-bold text-[44px] md:text-[52px] lg:text-[68px] leading-[1.04] tracking-[-0.03em] text-ink">I build what I know.</h1>
+            <h1 className="font-display font-bold text-[44px] md:text-[52px] lg:text-[68px] leading-[1.04] tracking-[-0.015em] text-ink">I build what I know.</h1>
             <p className="text-[17px] lg:text-[19px] text-muted mt-5 lg:mt-6 max-w-[520px]">20 years carrying a quota at Salesforce and Google Cloud. Now building the tools I wished I had, and writing down what I learn from the founder seat.</p>
             <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-3 mt-8 text-center">
               <a href="#writing" className={btnPrimary}>Read the latest</a>
@@ -217,11 +223,11 @@ export default function Home() {
                     {t.stores ? (
                       <div className="mt-auto pt-1 flex flex-wrap gap-2 relative z-10">
                         {t.stores.map(([label, url]) => (
-                          <a key={label} href={url} {...newTab(url)} className="no-underline rounded-[10px] bg-ink text-white text-[13px] font-semibold px-3.5 py-2 hover:bg-body">{label}</a>
+                          <a key={label} href={url} {...newTab(url)} aria-label={`${t.name} on ${label}`} title={label} className="no-underline btn-glow inline-flex items-center justify-center w-9 h-9 rounded-[10px]"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d={storeIcon[label]} /></svg></a>
                         ))}
                       </div>
                     ) : (
-                      <span className="mt-auto text-[14px] font-semibold text-ink">{t.domain}</span>
+                      <span className="mt-auto inline-flex items-center gap-1 text-[14px] font-semibold text-ink">{t.domain}<ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" /></span>
                     )}
                   </div>
                 ))}
@@ -241,7 +247,7 @@ export default function Home() {
                   <span className={kicker}>{c.tag}</span>
                   <h3 className="font-display text-[22px] font-semibold text-ink">{c.name}</h3>
                   <p className="text-[14px] text-muted">{c.blurb}</p>
-                  <span className={`font-semibold text-[14px] text-ink`}>{c.cta}</span>
+                  <span className="mt-auto pt-1 font-semibold text-[14px] text-ink">{c.cta}</span>
                 </a>
               ))}
             </div>
@@ -258,25 +264,25 @@ export default function Home() {
                   <span className={kicker}>Podcast · with Oli Ahad</span>
                   <h3 className={`font-display text-[21px] font-semibold text-ink leading-[1.2]`}>The truth about AI in Bangladesh</h3>
                   <p className="text-[15px] text-muted">What&apos;s real and what&apos;s fluff in Bangladeshi AI, with one of its first founders.</p>
-                  <span className="text-[13px] text-muted mt-auto">Nov 2026 · In Bangla, English dub available</span>
+                  <span className="inline-flex items-center gap-1.5 text-[13px] text-muted mt-auto">Nov 2026 ·<Mic size={14} strokeWidth={2} aria-hidden="true" /><span className="sr-only">Audio:</span>Bangla, English ·<Captions size={14} strokeWidth={2} aria-hidden="true" /><span className="sr-only">Subtitles:</span>English</span>
                 </div>
               </a>
               <a href="#writing" className={`${cardLink} bg-panel rounded-[18px] overflow-hidden flex flex-col`}>
-                <div className="aspect-video flex-none bg-ink flex items-center justify-center" aria-hidden="true"><span className="w-20 h-20 rounded-2xl bg-white/10 text-on-ink-accent flex items-center justify-center"><NotebookPen size={40} strokeWidth={1.75} /></span></div>
+                <div className="aspect-video flex-none relative bg-ink overflow-hidden" aria-hidden="true"><Image src="/assets/redesign/latest-note.webp" alt="" fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover" /></div>
                 <div className="px-[22px] pt-5 pb-6 flex flex-col gap-2.5 flex-1">
                 <span className={kicker}>Note · founder life</span>
                 <h3 className={`font-display text-[21px] font-semibold text-ink leading-[1.2]`}>I can&apos;t make feeling certain a requirement for doing the work</h3>
                 <p className="text-[15px] text-muted">On planning mode, uncertainty and shipping before you feel ready.</p>
-                <span className="text-[13px] text-muted mt-auto">Dec 2026 · 2 min read</span>
+                <span className="inline-flex items-center gap-1.5 text-[13px] text-muted mt-auto">Dec 2026 ·<Clock size={14} strokeWidth={2} aria-hidden="true" />2 min<span className="sr-only"> read</span></span>
                 </div>
               </a>
               <Link href="/writing/top-earning-aes-are-lazy" className={`${cardLink} bg-panel rounded-[18px] overflow-hidden flex flex-col`}>
-                <div className="aspect-video flex-none bg-ink flex items-center justify-center" aria-hidden="true"><span className="w-20 h-20 rounded-2xl bg-white/10 text-on-ink-accent flex items-center justify-center"><Target size={40} strokeWidth={1.75} /></span></div>
+                <div className="aspect-video flex-none relative bg-ink overflow-hidden" aria-hidden="true"><Image src="/assets/redesign/latest-essay.webp" alt="" fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover object-bottom" /></div>
                 <div className="px-[22px] pt-5 pb-6 flex flex-col gap-2.5 flex-1">
                 <span className={kicker}>Essay · selling</span>
                 <h3 className={`font-display text-[21px] font-semibold text-ink leading-[1.2]`}>Top earning AEs are lazy</h3>
                 <p className="text-[15px] text-muted">The best reps close fewer deals. They&apos;re just better at picking where to spend their time.</p>
-                <span className="text-[13px] text-muted mt-auto">Essay · 3 min read</span>
+                <span className="inline-flex items-center gap-1.5 text-[13px] text-muted mt-auto">Essay ·<Clock size={14} strokeWidth={2} aria-hidden="true" />3 min<span className="sr-only"> read</span></span>
                 </div>
               </Link>
             </div>
@@ -324,9 +330,9 @@ export default function Home() {
             <div className="flex-[1_1_380px] min-w-0 flex flex-col gap-3">
               <p className="text-[14px] font-semibold text-muted">Topics</p>
               <ul className="flex flex-col gap-3">
-                {topics.map((t) => (
+                {topics.map(([t, Icon]) => (
                   <li key={t} className="flex gap-3 items-center px-[18px] py-4 bg-page rounded-[14px]">
-                    <span className="w-2.5 h-2.5 rounded-full bg-accent flex-none" aria-hidden="true" />
+                    <span className="w-8 h-8 rounded-lg bg-soft text-ink flex items-center justify-center flex-none" aria-hidden="true"><Icon size={17} strokeWidth={2} /></span>
                     <span className="text-[16px] font-medium">{t}</span>
                   </li>
                 ))}
@@ -344,7 +350,7 @@ export default function Home() {
             <div role="group" aria-label="Subscribe by email" className="flex flex-wrap gap-2.5 mt-3.5 justify-center w-full max-w-[520px]">
               <label htmlFor="subscribe-email" className="sr-only">Email address</label>
               <input id="subscribe-email" name="email" type="email" autoComplete="email" placeholder="you@company.com" className="flex-[1_1_260px] min-w-0 text-[16px] px-5 py-[15px] rounded-[10px] bg-panel text-body placeholder:text-muted" />
-              <button type="button" className="bg-ink text-white text-[16px] font-semibold px-[26px] py-[15px] rounded-[10px] cursor-pointer hover:bg-body">Subscribe</button>
+              <button type="button" className="btn-glow text-[16px] font-semibold px-[26px] py-[15px] rounded-[10px] cursor-pointer">Subscribe</button>
             </div>
           </div>
         </section>
