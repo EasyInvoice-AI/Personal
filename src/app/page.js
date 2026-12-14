@@ -128,15 +128,19 @@ export default function Home() {
 
         {/* NOW */}
         <section className={section} aria-labelledby="now-title">
-          <div className="da-plate relative overflow-hidden text-da-cream rounded-[6px] px-6 py-12 md:px-12 md:py-16 flex flex-col items-center text-center">
+          <div className="da-plate relative overflow-hidden text-da-cream rounded-[6px] px-6 py-8 md:px-10 md:py-9 flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
             <DaWaves />
-            <div className="relative flex flex-col items-center">
-              <Image src="/assets/redesign/deadaccount-logo-cream.png" alt="DeadAccount" width={641} height={96} className="h-8 md:h-10 w-auto" />
-              <p className={`${daKicker} mt-6`}>What I&apos;m building now</p>
-              <h2 id="now-title" className="font-da-display italic font-normal text-[34px] md:text-[48px] leading-[1.15] mt-3">{nowCard.title}</h2>
-              <p className="font-da-sans text-[16px] md:text-[17px] leading-[1.6] text-da-cream/75 mt-4 max-w-[560px]">Every territory I ever worked had dead accounts hiding in it. DeadAccount researches your whole book and sends a ranked game plan every Monday, with the reason behind each move.</p>
-              <a href={nowCard.ctaHref} className={`${daBtn} mt-8 w-full sm:w-auto`}>{nowCard.ctaLabel}</a>
-              <span className="font-da-sans text-[14px] text-da-cream/70 mt-3">{nowCard.note}</span>
+            <div className="relative flex-1 min-w-0">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <Image src="/assets/redesign/deadaccount-logo-cream.png" alt="DeadAccount" width={641} height={96} className="h-6 md:h-7 w-auto" />
+                <span className={`${daKicker} sm:border-l sm:border-da-cream/30 sm:pl-4`}>What I&apos;m building now</span>
+              </div>
+              <h2 id="now-title" className="font-da-display italic font-normal text-[30px] md:text-[38px] leading-[1.15] mt-3">{nowCard.title}</h2>
+              <p className="font-da-sans text-[15px] md:text-[16px] leading-[1.6] text-da-cream/75 mt-2 max-w-[600px]">Every territory I ever worked had dead accounts hiding in it. DeadAccount researches your whole book and sends a ranked game plan every Monday, with the reason behind each move.</p>
+            </div>
+            <div className="relative flex flex-col items-stretch md:items-center gap-2.5 flex-none">
+              <a href={nowCard.ctaHref} className={daBtn}>{nowCard.ctaLabel}</a>
+              <span className="font-da-sans text-[13px] text-da-cream/70 text-center">{nowCard.note}</span>
             </div>
           </div>
         </section>
@@ -154,8 +158,8 @@ export default function Home() {
                 <p className="font-display font-bold text-[34px] leading-none tracking-[-0.03em] text-center pt-2 pb-1.5 border-b-[3px] border-double border-newsprint">The Feature</p>
                 <p className="font-display font-bold text-[19px] leading-[1.12] tracking-[-0.02em] mt-2.5">He walked away from a near-$1M year at Google to build for AEs</p>
                 <div className="relative h-[170px] mt-2.5 bg-paper-shade overflow-hidden border border-newsprint">
-                  <Image src="/assets/redesign/yousuf-headshot-cutout.webp" alt="" width={400} height={400} sizes="190px" className="absolute left-1/2 bottom-0 -translate-x-1/2 h-[112%] w-auto max-w-none grayscale contrast-125" />
                   <div className="halftone absolute inset-0" />
+                  <Image src="/assets/redesign/yousuf-headshot-cutout.webp" alt="" width={400} height={400} sizes="190px" className="absolute left-1/2 bottom-0 -translate-x-1/2 h-[112%] w-auto max-w-none grayscale contrast-125" />
                 </div>
                 <p className="text-[8px] italic mt-1">Yousuf Imran, 20 years carrying a quota, now founder of Mangosteen Studio.</p>
                 <div className="grid grid-cols-3 gap-2 mt-2">
