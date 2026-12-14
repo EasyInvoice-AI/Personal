@@ -1,7 +1,7 @@
 // Facts and links used on the homepage. Anything marked TODO(confirm) is
 // unconfirmed: check it with Yousuf before launch, then delete the marker.
 
-// TODO(confirm): is DeadAccount live (LinkedIn) or still beta/waitlist (mangosteen.studio)?
+// DeadAccount is live (confirmed by Naimur, 2026-12-14).
 export const nowCard = {
   title: "DeadAccount is live for AEs",
   // TODO(confirm): the free-scan link target.
@@ -39,6 +39,13 @@ export const toolUrls = {
   // Checked live 2026-12-13 by page title.
   bitcoinCanvas: "https://bitcoincanvas.app",
   rescriptJournal: "https://rescriptjournal.com",
+  // Store links from each app's own website, checked live 2026-12-14; campaign tagged for this site.
+  bitcoinCanvasIos: "https://apps.apple.com/app/id6770856842?pt=127474193&ct=yousufimran&mt=8",
+  bitcoinCanvasAndroid: "https://play.google.com/store/apps/details?id=studio.mangosteen.bitcoincanvas&referrer=utm_source%3Dyousufimran.com",
+  rescriptIos: "https://apps.apple.com/app/id6760118814?pt=127474193&ct=yousufimran&mt=8",
+  rescriptAndroid: "https://play.google.com/store/apps/details?id=studio.mangosteen.rescriptjournal&referrer=utm_source%3Dyousufimran.com",
+  // Teleprompter Camera for Video, by Mangosteen Studio, LLC (live, confirmed 2026-12-14).
+  teleprompter: "https://apps.apple.com/us/app/teleprompter-camera-for-video/id6836208152",
 };
 
 export const links = {

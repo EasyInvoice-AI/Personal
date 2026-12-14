@@ -33,8 +33,9 @@
   --color-paper-rule: #9A9D99;
   --color-newsprint: #111111;
 
-  --font-display: var(--font-poppins), var(--font-montserrat), sans-serif;
-  --font-sans: var(--font-montserrat), var(--font-poppins), sans-serif;
+  /* Trial: Fraunces + Inter. Previous: Poppins headlines, Montserrat body. */
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
